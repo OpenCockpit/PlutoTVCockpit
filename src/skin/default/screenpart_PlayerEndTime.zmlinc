@@ -1,0 +1,19 @@
+# the end time of what CockpitPlayer plays: in the right column of the player panel, over the date
+- param: {name: "width"}
+- param: {name: "height"}
+- widget:
+    backgroundColor: "md_surface"
+    font: "$md_display_medium_emphasized"
+    foregroundColor: "md_on_surface"
+    halign: "center"
+    position: "0,8"
+    render: "Label"
+    size: "$width,80"
+    source: "Service"
+    transparent: "1"
+    valign: "top"
+    zPosition: "20"
+    children:
+      - convert:
+          type: "COCServicePosition"
+          text: "EndTime,ShowNoSeconds"

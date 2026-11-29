@@ -23,6 +23,9 @@ msgstr[1] "%s Temporadas disponibles"
 msgid "A silent download is in progress."
 msgstr "La descarga está en proceso."
 
+msgid "Waiting for the update of another plugin..."
+msgstr "Esperando la actualización de otro plugin..."
+
 msgid "Country for which LiveTV bouquet %s will be created."
 msgstr "País para el cual se creará la lista de canales %s."
 

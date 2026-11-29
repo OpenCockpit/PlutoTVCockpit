@@ -1,0 +1,58 @@
+# the times of what CockpitPlayer plays: position, length, remaining - over the progress, in the line at the top of the player
+# panel (screenpart_PlayerPanel)
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    height: "$height"
+    columns: [180, 180, 180]
+    rows: ["*"]
+    spacing: "10,0"
+    body:
+      - row:
+          # the position
+          - cell:
+              children:
+                - widget:
+                    backgroundColor: "md_surface"
+                    font: "$md_headline_small_emphasized"
+                    foregroundColor: "md_on_surface"
+                    halign: "center"
+                    render: "Label"
+                    source: "Service"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "COCServicePosition"
+                          text: "Position"
+          # the length
+          - cell:
+              children:
+                - widget:
+                    backgroundColor: "md_surface"
+                    font: "$md_headline_small_emphasized"
+                    halign: "center"
+                    render: "Label"
+                    source: "Service"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "COCServicePosition"
+                          text: "Length"
+          # the remaining
+          - cell:
+              children:
+                - widget:
+                    backgroundColor: "md_surface"
+                    font: "$md_headline_small_emphasized"
+                    foregroundColor: "md_on_surface"
+                    halign: "center"
+                    render: "Label"
+                    source: "Service"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "COCServicePosition"
+                          text: "Remaining,Negate"

@@ -1,0 +1,30 @@
+# the state of the player (play, pause, ...) in the middle of the screen: its picture, its name under it
+screen:
+  name: "ScreenPVRState"
+  position: "center,center"
+  size: "100,160"
+  zPosition: "1000"
+  children:
+    - table:
+        columns: [100]
+        rows: [100, 10, 54]
+        body:
+          - row:
+              # the picture of the state
+              - cell:
+                  children:
+                    - widget:
+                        alphatest: "blend"
+                        name: "state_pic"
+          - row:
+              - cell: {}
+          - row:
+              # the name of the state
+              - cell:
+                  children:
+                    - widget:
+                        font: "$md_title_large"
+                        halign: "center"
+                        name: "state"
+                        transparent: "1"
+                        valign: "center"

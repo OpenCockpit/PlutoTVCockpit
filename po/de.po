@@ -207,6 +207,9 @@ msgstr "Wechsle vorübergehend zur VoD-Liste eines anderen Landes"
 msgid "A silent download is in progress."
 msgstr "Ein Download läuft im Hintergrund."
 
+msgid "Waiting for the update of another plugin..."
+msgstr "Warte auf die Aktualisierung eines anderen Plugins..."
+
 msgid "picons"
 msgstr "Picons"
 

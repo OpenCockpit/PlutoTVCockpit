@@ -219,6 +219,9 @@ msgstr ""
 msgid "A silent download is in progress."
 msgstr ""
 
+msgid "Waiting for the update of another plugin..."
+msgstr ""
+
 msgid "picons"
 msgstr ""
 

@@ -1,0 +1,252 @@
+# The panel of the players (CockpitPlayer, CockpitLivePlayer, and MaterialSkinCockpit's MoviePlayer and DVDPlayer): their
+# common layout. What a player shows of what it plays is in its own parts, which it passes to the panel; the panel places
+# them in the cells of its table:
+#   icon_part: the state of the player (left of the table, on the frame)
+#   title_part: the title (in the main column, under the times)
+#   times_part: the times (position, length, remaining: three of them, over the progress)
+#   progress_part: the progress bar(s) (in the main column, under the title)
+#   endtime_part: the end time (in the right column, over the date)
+# Each part gets the size of its place as its width and height params.
+- param: {name: "icon_part"}
+- param: {name: "title_part"}
+- param: {name: "times_part"}
+- param: {name: "progress_part"}
+- param: {name: "endtime_part"}
+
+# the frame: the panel, and in it the surface of the table, right of the place of the player's icon
+- eLabel:
+    backgroundColor: "md_surface_container_high"
+    cornerRadius: "$radius_window"
+    position: "0,2"
+    size: "1839,184"
+    zPosition: "-11"
+- eLabel:
+    backgroundColor: "md_surface"
+    cornerRadius: "$radius_window_inner"
+    position: "332,4"
+    size: "1505,180"
+    zPosition: "-10"
+# the state of the player: on the frame, left of the surface
+- xmlinc:
+    file: "$icon_part"
+    position: "0,4"
+    width: 332
+    height: 180
+
+# the table on the surface: the main column (title, times, progress), a vertical separator, the right column (end time,
+# date); a line of times and icons over all of it, separated from the rest by a horizontal line
+- table:
+    position: "342,4"
+    width: 1485
+    columns: [20, 1170, 60, 2, "*"]
+    rows: [51, 2, 127]
+    body:
+      # the line at the top: the times, centered over the progress, the record indicator after them; the audio, codec
+      # and resolution icons at the end of the line
+      - row:
+          - cell: {}
+          - cell:
+              children:
+                - xmlinc:
+                    file: "$times_part"
+                    position: "center,0"
+                    width: 560
+                    height: "e"
+                - widget:
+                    pixmap: "icons/rec2.png"
+                    position: "890,16"
+                    render: "Pixmap"
+                    size: "49,22"
+                    source: "session.RecordState"
+                    zPosition: "2"
+                    children:
+                      - convert:
+                          type: "ConditionalShowHide"
+                          text: "Blink,4000,1000"
+          - cell:
+              colspan: 3
+              children:
+                - table:
+                    position: "e-260,0"
+                    width: 255
+                    columns: [95, 80, 80]
+                    rows: ["*"]
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    alphatest: "blend"
+                                    path: "icons/audioicon"
+                                    position: "0,center"
+                                    render: "AudioIcon"
+                                    size: "85,50"
+                                    source: "session.CurrentService"
+                                    zPosition: "10"
+                                    children:
+                                      - convert:
+                                          type: "VAudioInfo"
+                                          text: "AudioIcon"
+                          # the video codec: the one of the three that applies is shown
+                          - cell:
+                              children:
+                                - widget:
+                                    pixmap: "icons/videoicon/mpeg2.png"
+                                    position: "0,center"
+                                    render: "Pixmap"
+                                    size: "e,40"
+                                    source: "session.CurrentService"
+                                    zPosition: "2"
+                                    children:
+                                      - convert:
+                                          type: "ServiceInfo"
+                                          text: "IsVideoMPEG2"
+                                      - convert:
+                                          type: "ConditionalShowHide"
+                                - widget:
+                                    pixmap: "icons/videoicon/h264.png"
+                                    position: "0,center"
+                                    render: "Pixmap"
+                                    size: "e,40"
+                                    source: "session.CurrentService"
+                                    zPosition: "2"
+                                    children:
+                                      - convert:
+                                          type: "ServiceInfo"
+                                          text: "IsVideoAVC"
+                                      - convert:
+                                          type: "ConditionalShowHide"
+                                - widget:
+                                    pixmap: "icons/videoicon/h265.png"
+                                    position: "0,center"
+                                    render: "Pixmap"
+                                    size: "e,40"
+                                    source: "session.CurrentService"
+                                    zPosition: "2"
+                                    children:
+                                      - convert:
+                                          type: "ServiceInfo"
+                                          text: "IsVideoHEVC"
+                                      - convert:
+                                          type: "ConditionalShowHide"
+                          # the resolution: the one that applies is shown
+                          - cell:
+                              children:
+                                - widget:
+                                    pixmap: "icons/videoicon/480.png"
+                                    position: "0,center"
+                                    render: "Pixmap"
+                                    size: "e,40"
+                                    source: "session.CurrentService"
+                                    zPosition: "2"
+                                    children:
+                                      - convert:
+                                          type: "ServiceInfo"
+                                          text: "Is480"
+                                      - convert:
+                                          type: "ConditionalShowHide"
+                                - widget:
+                                    pixmap: "icons/videoicon/576.png"
+                                    position: "0,center"
+                                    render: "Pixmap"
+                                    size: "e,40"
+                                    source: "session.CurrentService"
+                                    zPosition: "2"
+                                    children:
+                                      - convert:
+                                          type: "ServiceInfo"
+                                          text: "Is576"
+                                      - convert:
+                                          type: "ConditionalShowHide"
+                                - widget:
+                                    pixmap: "icons/videoicon/720.png"
+                                    position: "0,center"
+                                    render: "Pixmap"
+                                    size: "e,40"
+                                    source: "session.CurrentService"
+                                    zPosition: "2"
+                                    children:
+                                      - convert:
+                                          type: "ServiceInfo"
+                                          text: "Is720"
+                                      - convert:
+                                          type: "ConditionalShowHide"
+                                - widget:
+                                    pixmap: "icons/videoicon/1080.png"
+                                    position: "0,center"
+                                    render: "Pixmap"
+                                    size: "e,40"
+                                    source: "session.CurrentService"
+                                    zPosition: "2"
+                                    children:
+                                      - convert:
+                                          type: "ServiceInfo"
+                                          text: "Is1080"
+                                      - convert:
+                                          type: "ConditionalShowHide"
+                                - widget:
+                                    pixmap: "icons/videoicon/4k.png"
+                                    position: "0,center"
+                                    render: "Pixmap"
+                                    size: "e,40"
+                                    source: "session.CurrentService"
+                                    zPosition: "2"
+                                    children:
+                                      - convert:
+                                          type: "ServiceInfo"
+                                          text: "Is4K"
+                                      - convert:
+                                          type: "ConditionalShowHide"
+      # the horizontal line
+      - row:
+          - cell:
+              colspan: 5
+              children:
+                - eLabel:
+                    backgroundColor: "md_surface_container_highest"
+                    zPosition: "-9"
+      - row:
+          - cell: {}
+          # the main column: the title, the progress under it
+          - cell:
+              children:
+                - xmlinc:
+                    file: "$title_part"
+                    width: "e"
+                    height: "e"
+                - xmlinc:
+                    file: "$progress_part"
+                    width: "e"
+                    height: "e"
+          - cell: {}
+          # the vertical line
+          - cell:
+              children:
+                - eLabel:
+                    backgroundColor: "md_surface_container_highest"
+                    position: "0,center"
+                    size: "e,100"
+                    zPosition: "-9"
+          # the right column: the end time, the date under it
+          - cell:
+              children:
+                - xmlinc:
+                    file: "$endtime_part"
+                    width: "e"
+                    height: "e"
+                - widget:
+                    backgroundColor: "md_surface"
+                    font: "$md_title_medium_emphasized"
+                    foregroundColor: "md_on_surface"
+                    halign: "center"
+                    position: "0,73"
+                    render: "Label"
+                    size: "e,40"
+                    source: "global.CurrentTime"
+                    transparent: "1"
+                    valign: "top"
+                    zPosition: "20"
+                    children:
+                      - convert:
+                          type: "ClockToText"
+                          text: "Format: %d %B"

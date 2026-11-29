@@ -59,11 +59,11 @@
 	<screen backgroundColor="md_transparent" flags="wfNoBorder" name="PlutoTVCockpit" position="fill" resolution="1920,1080">
 		<eLabel backgroundColor="md_surface_container_high" cornerRadius="16" position="4,4" size="1912,1071" zPosition="-11"/>
 		<eLabel backgroundColor="md_surface" cornerRadius="14" position="6,66" size="1908,947" zPosition="-10"/>
+		<eLabel backgroundColor="md_surface_container_high" position="30,7" size="1740,60" zPosition="19"/>
+		<widget addon="ScreenHeader" backgroundColor="md_surface_container_high" connection="Image,Title,ScreenPath" pathFont="RobotoMedium;18" pathForegroundColor="md_primary" position="30,6" size="1740,60" titleFont="RobotoMedium;28" titleForegroundColor="md_primary" titleSingleFont="RobotoMedium;42" transparent="1" zPosition="20"/>
 		<widget backgroundColor="md_surface_container_low" font="RobotoMedium;36" foregroundColor="md_on_surface" halign="right" position="1770,6" render="Label" size="120,60" source="global.CurrentTime" transparent="1" valign="center" zPosition="20">
 			<convert type="ClockToText">Default</convert>
 		</widget>
-		<eLabel backgroundColor="md_surface_container_high" position="30,7" size="1740,60" zPosition="19"/>
-		<widget addon="ScreenHeader" backgroundColor="md_surface_container_high" connection="Image,Title,ScreenPath" pathFont="RobotoMedium;18" pathForegroundColor="md_primary" position="30,6" size="1740,60" titleFont="RobotoMedium;28" titleForegroundColor="md_primary" titleSingleFont="RobotoMedium;42" transparent="1" zPosition="20"/>
 		<widget actionButtonsPos="farRight" addon="ScreenButtonsBar" backgroundColor="md_surface_container_high" connection="key_red,key_green,key_yellow,key_blue,key_play,key_previous,key_left,key_info,key_help,key_pvr,key_menu,key_text,VKeyIcon,key_next,key_right,key_0" font="Roboto;26" layoutStyle="fluid" pixmaps="key_red:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_red.png,key_green:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_green.png,key_yellow:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_yellow.png,key_blue:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_blue.png,key_play:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_play.png,key_info:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_info.png,key_help:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_help.png,key_pvr:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_pvr.png,key_menu:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_menu.png,key_text:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_text.png,VKeyIcon:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_text.png,key_previous:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_prev.png,key_next:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_next.png,key_left:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_left.png,key_right:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_right.png,key_0:/usr/lib/enigma2/python/Plugins/Extensions/PlutoTVCockpit/skin/images/buttons/key_0.png" position="30,1027" size="1860,36" spacingActionColorGroups="60" spacingColor="120" spacingPixmapText="10" zPosition="10"/>
 		<ePixmap cornerRadius="14" pixmap="~/../images/backdrop.jpg" position="6,76" scale="scale" size="1908,927" zPosition="-2"/>
 		<eLabel backgroundColor="md_surface" cornerRadius="12" position="30,90" size="738,909" zPosition="1"/>
@@ -83,13 +83,13 @@
 			</convert>
 		</widget>
 		<widget addon="COCPager" backgroundColor="md_surface" conditional="feedlist" connection="feedlist" position="30,974" size="738,25" transparent="1" zPosition="5"/>
-		<widget alphatest="blend" font="Roboto;30" halign="right" position="890,920" render="Label" size="1000,50" source="updated" transparent="1" valign="center" zPosition="5"/>
 		<widget backgroundColor="md_surface_container_lowest" font="Roboto;34" halign="center" name="loading" position="559,480" size="800,60" transparent="0" valign="center" zPosition="10"/>
 		<widget backgroundColor="md_surface_container_lowest" cornerRadius="12" font="Roboto;34" foregroundColor="md_warning" position="815,140" render="Label" size="1075,48" source="vtitle" valign="top" zPosition="5">
 			<convert type="ConditionalShowHide"/>
 		</widget>
 		<widget alphatest="blend" backgroundColor="md_surface_container_lowest" cornerRadius="22" font="Regular;0" foregroundColor="md_surface" name="posterBG" position="813,203" size="472,679" widgetBorderColor="md_key_yellow" widgetBorderWidth="2" zPosition="3"/>
 		<widget alphatest="blend" cornerRadius="20" name="poster" position="815,205" scaleFlags="scaleCenter" size="468,675" transparent="1" zPosition="5"/>
+		<widget alphatest="blend" font="Roboto;30" halign="right" position="890,920" render="Label" size="1000,50" source="updated" transparent="1" valign="center" zPosition="5"/>
 		<widget backgroundColor="md_surface" cornerRadius="12" foregroundColor="md_surface" position="1330,205" render="Label" size="560,675" source="info" transparent="0" zPosition="4">
 			<convert type="ConditionalShowHide"/>
 		</widget>
@@ -106,13 +106,20 @@
 	<screen backgroundColor="md_transparent" flags="wfNoBorder" name="CockpitPlayer" position="center,center" resolution="1920,1080" size="1920,1080">
 		<eLabel backgroundColor="md_surface_container_high" cornerRadius="16" position="38,862" size="1839,184" zPosition="-11"/>
 		<eLabel backgroundColor="md_surface" cornerRadius="14" position="370,864" size="1505,180" zPosition="-10"/>
-		<eLabel backgroundColor="md_surface_container_highest" position="380,915" size="1485,2" zPosition="-9"/>
-		<eLabel backgroundColor="md_surface_container_highest" position="1630,930" size="2,100" zPosition="-9"/>
 		<widget alphatest="blend" name="player_icon" position="160,915" size="90,90" zPosition="3"/>
-		<widget backgroundColor="md_surface" font="RobotoMedium;30" foregroundColor="md_on_surface" halign="center" position="1590,990" render="Label" size="320,35" source="global.CurrentTime" transparent="1" valign="top" zPosition="20">
-			<convert type="ClockToText">Format: %d %B</convert>
+		<widget backgroundColor="md_surface" font="RobotoMedium;36" foregroundColor="md_on_surface" halign="center" position="705,864" render="Label" size="180,51" source="Service" transparent="1" valign="center">
+			<convert type="COCServicePosition">Position</convert>
 		</widget>
-		<widget alphatest="blend" path="icons/audioicon" position="1605,860" render="AudioIcon" size="85,50" source="session.CurrentService" zPosition="10">
+		<widget backgroundColor="md_surface" font="RobotoMedium;36" halign="center" position="895,864" render="Label" size="180,51" source="Service" transparent="1" valign="center">
+			<convert type="COCServicePosition">Length</convert>
+		</widget>
+		<widget backgroundColor="md_surface" font="RobotoMedium;36" foregroundColor="md_on_surface" halign="center" position="1085,864" render="Label" size="180,51" source="Service" transparent="1" valign="center">
+			<convert type="COCServicePosition">Remaining,Negate</convert>
+		</widget>
+		<widget alphatest="blend" pixmap="icons/rec2.png" position="1290,880" render="Pixmap" size="49,22" source="session.RecordState" zPosition="2">
+			<convert type="ConditionalShowHide">Blink,4000,1000</convert>
+		</widget>
+		<widget alphatest="blend" path="icons/audioicon" position="1605,864" render="AudioIcon" size="85,50" source="session.CurrentService" zPosition="10">
 			<convert type="VAudioInfo">AudioIcon</convert>
 		</widget>
 		<widget alphatest="blend" pixmap="icons/videoicon/mpeg2.png" position="1700,869" render="Pixmap" size="80,40" source="session.CurrentService" zPosition="2">
@@ -147,20 +154,9 @@
 			<convert type="ServiceInfo">Is4K</convert>
 			<convert type="ConditionalShowHide"/>
 		</widget>
-		<widget alphatest="blend" pixmap="icons/rec2.png" position="1290,880" render="Pixmap" size="49,22" source="session.RecordState" zPosition="2">
-			<convert type="ConditionalShowHide">Blink,4000,1000</convert>
-		</widget>
-		<widget backgroundColor="md_surface" font="Roboto;40" noWrap="1" position="400,935" render="Label" size="1120,50" source="Service" transparent="1" valign="center">
+		<eLabel backgroundColor="md_surface_container_highest" position="380,915" size="1485,2" zPosition="-9"/>
+		<widget backgroundColor="md_surface" font="Roboto;40" noWrap="1" position="400,933" render="Label" size="1170,54" source="Service" transparent="1" valign="center">
 			<convert type="COCEventName">Name</convert>
-		</widget>
-		<widget backgroundColor="md_surface" font="RobotoMedium;36" foregroundColor="md_on_surface" halign="center" position="705,864" render="Label" size="180,51" source="Service" transparent="1" valign="center">
-			<convert type="COCServicePosition">Position</convert>
-		</widget>
-		<widget backgroundColor="md_surface" font="RobotoMedium;36" halign="center" position="895,864" render="Label" size="180,51" source="Service" transparent="1" valign="center">
-			<convert type="COCServicePosition">Length</convert>
-		</widget>
-		<widget backgroundColor="md_surface" font="RobotoMedium;36" foregroundColor="md_on_surface" halign="center" position="1085,864" render="Label" size="180,51" source="Service" transparent="1" valign="center">
-			<convert type="COCServicePosition">Remaining,Negate</convert>
 		</widget>
 		<eLabel backgroundColor="md_surface_container" position="400,1010" size="1170,4" transparent="0" zPosition="1"/>
 		<widget alphatest="blend" cornerRadius="6" foregroundColor="md_error" position="400,1005" render="Progress" size="1170,12" source="Service" transparent="1" zPosition="2">
@@ -172,8 +168,12 @@
 		<widget alphatest="blend" cornerRadius="6" foregroundColor="md_outline" position="400,1005" render="Progress" size="1170,12" source="Service" transparent="1" zPosition="4">
 			<convert type="COCBeforeTSPosition">Position</convert>
 		</widget>
-		<widget backgroundColor="md_surface" font="RobotoMedium;60" foregroundColor="md_on_surface" halign="center" position="1590,925" render="Label" size="320,60" source="Service" transparent="1" valign="top" zPosition="20">
+		<eLabel backgroundColor="md_surface_container_highest" position="1630,930" size="2,100" zPosition="-9"/>
+		<widget backgroundColor="md_surface" font="RobotoMedium;60" foregroundColor="md_on_surface" halign="center" position="1632,925" render="Label" size="233,80" source="Service" transparent="1" valign="top" zPosition="20">
 			<convert type="COCServicePosition">EndTime,ShowNoSeconds</convert>
+		</widget>
+		<widget backgroundColor="md_surface" font="RobotoMedium;30" foregroundColor="md_on_surface" halign="center" position="1632,990" render="Label" size="233,40" source="global.CurrentTime" transparent="1" valign="top" zPosition="20">
+			<convert type="ClockToText">Format: %d %B</convert>
 		</widget>
 	</screen>
 	<screen name="CockpitPlayerSummary" position="fill" resolution="396,240">

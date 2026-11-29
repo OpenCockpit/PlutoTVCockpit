@@ -1026,6 +1026,9 @@ msgstr "Vaihda VoD-lista väliaikaisesti toiseen maahan"
 msgid "A silent download is in progress."
 msgstr "Hiljainen lataus käynnissä."
 
+msgid "Waiting for the update of another plugin..."
+msgstr "Odotetaan toisen lisäosan päivitystä..."
+
 msgid "picons"
 msgstr "kanavalogot"
 

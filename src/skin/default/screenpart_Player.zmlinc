@@ -1,0 +1,12 @@
+# CockpitPlayer's panel: the common one of the players (screenpart_PlayerPanel), with CockpitPlayer's own parts in it
+screen:
+  name: "Player"
+  children:
+    - xmlinc:
+        file: "screenpart_PlayerPanel.ymlinc"
+        position: "0,0"
+        icon_part: "screenpart_PlayerIcon"
+        title_part: "screenpart_PlayerTitle"
+        times_part: "screenpart_PlayerTimes"
+        progress_part: "screenpart_PlayerProgress"
+        endtime_part: "screenpart_PlayerEndTime"

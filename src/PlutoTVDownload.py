@@ -22,7 +22,7 @@ from .Debug import logger
 from .ConfigInit import COUNTRY_NAMES, TSIDS, getselectedcountries
 from .PlutoTVRequest import plutoRequest
 from .Variables import TIMER_FILE, NODATA_FILE, BOUQUET_FILE, BOUQUET_NAME, CHANNELLIST_FILE, XMLTV_FILE
-from .CockpitTVDownload import TVDownloadBase, TVDownloadScreenMixin, TVDownloadSilentMixin, queueEpgImport, FAIL_GEO, FAIL_NETWORK, FAIL_NOSTREAM
+from .CockpitTVDownload import TVDownloadBase, TVDownloadScreenMixin, TVDownloadSilentMixin, Throttle, DOWNLOAD_LOCK, acquireDownloadLock, waitForEpgImport, queueEpgImport, FAIL_GEO, FAIL_NETWORK, FAIL_NOSTREAM
 from .M3UPlaylist import writeM3UPlaylist
 from .XMLTVWriter import writeXMLTVFile
 
@@ -39,6 +39,7 @@ class PlutoTVDownloadBase(TVDownloadBase):
 
     FINALIZE_DELAY = 3  # let the reactor paint 100% before the next country resets it to 0%
     SILENT_IN_PROGRESS_TEXT = _("A silent download is in progress.")
+    WAITING_FOR_OTHER_TEXT = _("Waiting for the update of another plugin...")
     PICONS_LABEL = _("picons")
     FETCHING_PICONS_TEXT = _("Fetching picons...")
     UPDATE_COMPLETED_TEXT = _("Live-TV update completed")
@@ -133,6 +134,9 @@ class PlutoTVDownloadBase(TVDownloadBase):
         bouquet that was written, the way the Samsung TV Plus plugin refreshes its guide on its own."""
         if not self._claimDownload():   # a running download imports the guide itself
             return
+        if not acquireDownloadLock("Pluto TV guide refresh"):   # after the update of another plugin (DOWNLOAD_LOCK)
+            self._setDownloadActive(False)   # Enigma2 shuts down
+            return
         try:
             for cc in locations:
                 try:
@@ -150,12 +154,16 @@ class PlutoTVDownloadBase(TVDownloadBase):
                     for channels_in_group in self.channelsList.values():
                         channels_in_group.sort(key=lambda ch: ch[2].casefold())
                     self._importGuide(cc)
+                    throttle = Throttle()   # gives way to the main thread (see Throttle)
                     for key in self.categories:
                         for chitem in range(len(self.channelsList[key])):
                             self._buildBouquetEntry(key, chitem)   # queues the guide of the channel
+                            throttle.tick()
                 except Exception as e:   # pylint: disable=broad-except
                     logger.error("%s: failed to refresh the guide: %s", cc, e)
         finally:
+            waitForEpgImport()
+            DOWNLOAD_LOCK.release()
             self.channelsList.clear()
             self.categories.clear()
             self._clearPluginState()

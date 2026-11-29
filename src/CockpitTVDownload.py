@@ -5,9 +5,11 @@ import os
 import queue
 import re
 import shutil
+import sys
 import threading
 import time
 import traceback
+import types
 import zlib
 from io import BytesIO
 
@@ -116,10 +118,73 @@ def startThread(target):
 
 
 _CLAIM_LOCK = threading.Lock()
+
+
+def _sharedDownloadLock():
+    """The one lock of the updates of all TV Cockpit plugins (Pluto TV, Rakuten TV, Samsung TV Plus). Each plugin has a copy of this
+    module of its own, so a lock of the module would only be one of that plugin: it is kept in a module of its own in sys.modules,
+    which the copies share. setdefault: the first copy that is imported creates it, the others take that one."""
+    name = "cockpit_tvdownload_shared"
+    module = types.ModuleType(name)
+    module.lock = threading.Lock()
+    return sys.modules.setdefault(name, module).lock
+
+
+# Held by the update of a plugin from its start to the end of its EPG import: the updates of the plugins run one after the other.
+# Run together (after a restart all of them are due) they took turns with the main thread for the Python lock so often that
+# opening the movie list took 4.4 s instead of 0.6 s.
+DOWNLOAD_LOCK = _sharedDownloadLock()
+
+
+def acquireDownloadLock(owner, onWait=None, cancelled=None):
+    """Wait for DOWNLOAD_LOCK; *onWait* is called once if the update of another plugin is running. False if Enigma2 shuts down
+    meanwhile or *cancelled* (a callable) becomes true (the lock is not held then)."""
+    if DOWNLOAD_LOCK.acquire(blocking=False):
+        return True
+    logger.info("%s: waits for the update of another plugin", owner)
+    if onWait:
+        onWait()
+    while not DOWNLOAD_LOCK.acquire(timeout=0.5):
+        if _SHUTDOWN.is_set() or (cancelled and cancelled()):
+            logger.info("%s: does not wait any longer (%s)", owner, "shutdown" if _SHUTDOWN.is_set() else "cancelled")
+            return False
+    logger.info("%s: the update of the other plugin has finished", owner)
+    return True
+
+
+def waitForEpgImport(timeout=900):
+    """Wait until the EPG import thread has imported what was queued so far (the update holds DOWNLOAD_LOCK until then: the import
+    runs after the download, and the next update would run with it otherwise)."""
+    done = threading.Event()
+    queueEpgImportDone(done.set)
+    deadline = time.monotonic() + timeout
+    while not done.wait(0.5):
+        if _SHUTDOWN.is_set() or time.monotonic() > deadline:
+            return
+
+
 UPDATE_INTERVAL_MINUTES = 60 * 5  # between the silent updates; a stored bouquet variant older than this is stale
 BOUQUET_DIR = "/etc/enigma2/"
 PROXY_SUFFIX = ".proxy"
 NOPROXY_SUFFIX = ".noproxy"
+
+
+class Throttle:
+    """Lets a background thread give way to the main thread: tick() in a loop of the thread pauses it for *pause* seconds
+    after each *work* seconds it has run. Only one thread runs Python code at a time: a download and the EPG import
+    running flat out made the main thread wait for its turn so often that opening the movie list took 4.4 s instead of
+    0.6 s. A sleep lets it run; the background work takes longer, which nobody waits for."""
+
+    def __init__(self, work=0.01, pause=0.01):
+        self.work = work
+        self.pause = pause
+        self.started = time.monotonic()
+        self.background = threading.current_thread() is not threading.main_thread()   # the main thread is never paused
+
+    def tick(self):
+        if self.background and time.monotonic() - self.started >= self.work:
+            time.sleep(self.pause)
+            self.started = time.monotonic()
 
 
 def readBouquet(path):
@@ -244,6 +309,9 @@ class TVDownloadBase:
                                  -- translated (via the plugin's own `_`) strings
         FINALIZE_DELAY (float)  -- optional pause after writing a bouquet, before
                                     the next country/region starts; defaults to 0
+        WAITING_FOR_OTHER_TEXT (str) -- shown while the update waits for the one of
+                                    another plugin (DOWNLOAD_LOCK); defaults to a
+                                    plain, untranslated message
         EPGIMPORT_MISSING_TEXT (str) -- shown once at completion (interactive) or
                                     logged (silent) if a plugin's _importGuide sets
                                     self.epgimport_missing = True; defaults to a
@@ -305,6 +373,7 @@ class TVDownloadBase:
     downloadActive = False
     FINALIZE_DELAY = 0
     EPGIMPORT_MISSING_TEXT = "EPGImport plugin not installed - no EPG data was imported."
+    WAITING_FOR_OTHER_TEXT = "Waiting for the update of another plugin..."   # override with a translated string
     CHANNELLIST_FILE = None
 
     def __init__(self, silent=False, locations=None):
@@ -312,6 +381,7 @@ class TVDownloadBase:
         self.categories = []
         self.m3uEntries = {}  # group -> [(chid, name, logo, stream_url), ...], for _afterBouquetWritten
         self.state = 1  # this is a hack
+        self.cancelled = False   # set by the exit of the download screen (TVDownloadScreenMixin.cleanup): the update stops
         self.silent = silent
         self.epgcache = eEPGCache.getInstance()
         self.epgimport_missing = False  # set by importXMLTVGuide() callers; persists for the whole
@@ -619,17 +689,28 @@ class TVDownloadBase:
             raise
 
     def _downloadThread(self):
-        """Run the entire download workflow in a background thread."""
+        """Run the entire download workflow in a background thread, after the update of another plugin (DOWNLOAD_LOCK)."""
+        if not acquireDownloadLock(type(self).__name__, lambda: reactor.callFromThread(self.updateStatus, self.WAITING_FOR_OTHER_TEXT),
+                                   lambda: self.cancelled):
+            if not self.cancelled:   # (cancelled: cleanup() has cleared the flag, and a silent update may have claimed it since)
+                self._setDownloadActive(False)   # Enigma2 shuts down
+            return
         try:
             self._managerThread()
+            waitForEpgImport()
         except ShutdownAbort:
             logger.info("Enigma2 is shutting down: the download is stopped")
             self._setDownloadActive(False)
         except Exception as e:
             logger.error("Error in download thread: %s", e)
             self._setDownloadActive(False)
+        finally:
+            DOWNLOAD_LOCK.release()
 
     def _managerThread(self):
+        if self.cancelled:   # the download screen was left: no further location (cleanup() has cleared the flag)
+            logger.info("%s: the update is cancelled", type(self).__name__)
+            return
         self._setDownloadActive(True)
         if cc := next(self.ccGenerator, None):
             self._downloadBouquetThread(cc)
@@ -724,8 +805,13 @@ class TVDownloadBase:
 
             self._importGuide(cc)
 
+            throttle = Throttle()
             for i in range(self.total + 1):
+                if self.cancelled:   # the download screen was left: this bouquet is not written
+                    logger.info("%s: the update is cancelled", type(self).__name__)
+                    break
                 self.updateprogress(param=i)
+                throttle.tick()
 
     def updateprogress(self, param):
         if hasattr(self, "state") and self.state == 1:  # hack for exit before end
@@ -844,6 +930,10 @@ class TVDownloadScreenMixin:
 
     def cleanup(self, answer=None):
         if answer:
+            # Cancels the update: one that waits for the update of another plugin does not start, one that runs stops at its next
+            # channel (updateprogress: state) or location (_managerThread). What has been written so far is kept.
+            self.cancelled = True
+            self.state = 0
             self._setDownloadActive(False)
             self.exitOk(answer)
 
@@ -928,12 +1018,14 @@ _EPG_IMPORT_LOCK = threading.Lock()
 
 
 def _epgImportWorker():
+    throttle = Throttle()   # thousands of events after a download: gives way to the main thread (see Throttle)
     while True:
         job = _EPG_IMPORT_QUEUE.get()
         try:
             job()
         except Exception as e:   # pylint: disable=broad-except
             logger.error("EPG import job failed: %s", e)
+        throttle.tick()
 
 
 def _queueEpgJob(job):
@@ -1017,7 +1109,9 @@ def importXMLTVGuide(epgcache, log_prefix, path, xmltv_bytes, channels_map):
             else:
                 logger.debug("%s: %s EPG events imported", log_prefix, evt_cnt)
 
+        throttle = Throttle()   # parsing the guide of a whole region: gives way to the main thread (see Throttle)
         for item in xmltv_parser.enumFile(BytesIO(xmltv_bytes)):
+            throttle.tick()
             if not item:
                 continue
             sref, event = item

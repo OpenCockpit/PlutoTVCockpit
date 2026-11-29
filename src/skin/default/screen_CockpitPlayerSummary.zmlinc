@@ -1,3 +1,5 @@
+# CockpitPlayer on the display (LCD): the title, under it the progress (the recording, the position and the part before the timeshift
+# over each other, in a frame); the end time and the remaining time at the bottom (screenpart_EndTimeRemaining)
 screen:
   name: "CockpitPlayerSummary"
   position: "fill"
@@ -9,9 +11,7 @@ screen:
     - widget:
         font: "$F_big"
         halign: "center"
-        position: "0,0"
         render: "Label"
-        size: "$screen_width-4,130"
         source: "parent.Service"
         transparent: "1"
         valign: "center"
@@ -19,11 +19,11 @@ screen:
           - convert:
               type: "COCEventName"
               text: "Name"
+        position: "0,0"
+        size: "$screen_width-4,130"
     - widget:
         foregroundColor: "FdLcdAmber"
-        position: "2,142"
         render: "Progress"
-        size: "$screen_width-8,16"
         source: "parent.Service"
         transparent: "1"
         zPosition: "2"
@@ -31,11 +31,11 @@ screen:
           - convert:
               type: "COCServicePosition"
               text: "Position"
+        position: "2,142"
+        size: "$screen_width-4-4,16"
     - widget:
         foregroundColor: "md_outline"
-        position: "2,142"
         render: "Progress"
-        size: "$screen_width-8,16"
         source: "parent.Service"
         transparent: "1"
         zPosition: "3"
@@ -43,13 +43,13 @@ screen:
           - convert:
               type: "COCBeforeTSPosition"
               text: "Position"
+        position: "2,142"
+        size: "$screen_width-4-4,16"
     - widget:
         borderColor: "FdLcdAmber"
         borderWidth: "2"
         foregroundColor: "FdLcdRed"
-        position: "0,140"
         render: "Progress"
-        size: "$screen_width-4,20"
         source: "parent.Service"
         transparent: "1"
         zPosition: "1"
@@ -57,6 +57,8 @@ screen:
           - convert:
               type: "COCRecordPosition"
               text: "Position"
+        position: "0,140"
+        size: "$screen_width-4,20"
     - xmlinc:
         file: "screenpart_EndTimeRemaining.ymlinc"
         source: "parent.Service"
