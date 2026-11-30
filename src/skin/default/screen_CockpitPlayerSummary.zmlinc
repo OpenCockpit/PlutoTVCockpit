@@ -7,6 +7,9 @@ screen:
   children:
     - xmlinc:
         file: "screenpart_LCDBackground.ymlinc"
+        position: "0,0"
+        width: "$screen_width"
+        height: "$screen_height"
         imagepath: "~/../images"
     - widget:
         font: "$F_big"
@@ -61,4 +64,7 @@ screen:
         size: "$screen_width-4,20"
     - xmlinc:
         file: "screenpart_EndTimeRemaining.ymlinc"
+        position: "0,0"
+        width: "$screen_width"
+        height: "$screen_height"
         source: "parent.Service"

@@ -12,6 +12,8 @@
 - param: {name: "times_part"}
 - param: {name: "progress_part"}
 - param: {name: "endtime_part"}
+- param: {name: "width"}
+- param: {name: "height"}
 
 # the frame: the panel, and in it the surface of the table, right of the place of the player's icon
 - eLabel:
@@ -212,10 +214,12 @@
               children:
                 - xmlinc:
                     file: "$title_part"
+                    position: "0,0"
                     width: "e"
                     height: "e"
                 - xmlinc:
                     file: "$progress_part"
+                    position: "0,0"
                     width: "e"
                     height: "e"
           - cell: {}
@@ -232,6 +236,7 @@
               children:
                 - xmlinc:
                     file: "$endtime_part"
+                    position: "0,0"
                     width: "e"
                     height: "e"
                 - widget:

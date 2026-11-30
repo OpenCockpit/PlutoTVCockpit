@@ -32,6 +32,9 @@
                     children:
                       - xmlinc:
                           file: "screenpart_PRSList.ymlinc"
+                          position: "0,0"
+                          width: "$width"
+                          height: "$height"
                 - widget:
                     addon: "COCPager"
                     backgroundColor: "md_surface"
@@ -104,3 +107,5 @@
 - xmlinc:
     file: "screenpart_PRSPluginInfo.ymlinc"
     position: "$width-1685,50"
+    width: "$width"
+    height: "$height"

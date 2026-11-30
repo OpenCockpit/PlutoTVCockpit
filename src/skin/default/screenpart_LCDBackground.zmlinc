@@ -1,3 +1,6 @@
+- param: {name: "width"}
+- param: {name: "height"}
+- param: {name: "imagepath", default: "$imagepath"}
 - ePixmap:
     alphatest: "on"
     pixmap: "$imagepath/display_bg.png"

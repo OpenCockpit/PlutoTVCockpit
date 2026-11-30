@@ -1,4 +1,6 @@
 # the canvas of the description (shown with the text, like the text itself), the text is inset by 16 px
+- param: {name: "width"}
+- param: {name: "height"}
 - widget:
     backgroundColor: "md_surface"
     cornerRadius: "$radius_panel_large"

@@ -1,5 +1,8 @@
 # the end time and the remaining time of what is played, at the bottom of a display (LCD) screen: the end time left, the remaining
 # time right; source: the source of both
+- param: {name: "width"}
+- param: {name: "height"}
+- param: {name: "source"}
 - widget:
     font: "$F_bigger"
     halign: "left"
