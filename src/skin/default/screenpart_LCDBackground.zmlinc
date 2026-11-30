@@ -5,5 +5,5 @@
     alphatest: "on"
     pixmap: "$imagepath/display_bg.png"
     position: "0,0"
-    size: "$screen_width,$screen_height"
+    size: "$width,$height"
     zPosition: "-10"

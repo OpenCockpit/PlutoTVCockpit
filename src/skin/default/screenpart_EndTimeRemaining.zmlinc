@@ -14,7 +14,7 @@
       - convert:
           type: "COCServicePosition"
           text: "EndTime,ShowNoSeconds"
-    position: "0,$screen_height-70"
+    position: "0,$height-70"
     size: "200,70"
 - widget:
     font: "$F_bigger"
@@ -27,5 +27,5 @@
       - convert:
           type: "COCServicePosition"
           text: "Remaining,ShowNoSeconds"
-    position: "200,$screen_height-70"
-    size: "($screen_width-4)-200,70"
+    position: "200,$height-70"
+    size: "($width-4)-200,70"

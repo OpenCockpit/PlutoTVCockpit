@@ -17,7 +17,8 @@ screen:
     - table:
         position: "20,34"
         columns: [580]
-        rows: [43, 17, 14, 17, 43]
+        rows: [43, 14, 43]
+        spacing: "0,17"
         body:
           - row:
               # what is done
@@ -32,8 +33,6 @@ screen:
                         transparent: "1"
                         valign: "center"
           - row:
-              - cell: {}
-          - row:
               # the bar
               - cell:
                   children:
@@ -44,8 +43,6 @@ screen:
                         cornerRadius: "$radius_bar_thick"
                         foregroundColor: "md_primary"
                         name: "progress"
-          - row:
-              - cell: {}
           - row:
               # the status
               - cell:

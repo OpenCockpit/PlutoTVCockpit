@@ -7,7 +7,8 @@ screen:
   children:
     - table:
         columns: [100]
-        rows: [100, 10, 54]
+        rows: [100, 54]
+        spacing: "0,10"
         body:
           - row:
               # the picture of the state
@@ -16,8 +17,6 @@ screen:
                     - widget:
                         alphatest: "blend"
                         name: "state_pic"
-          - row:
-              - cell: {}
           - row:
               # the name of the state
               - cell:
