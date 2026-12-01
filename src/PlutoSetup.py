@@ -15,9 +15,10 @@ from .PlutoTVDownload import PlutoTVDownload, Silent
 from .PiconFetcher import PiconFetcher
 from .Variables import BOUQUET_FILE, NUMBER_OF_LIVETV_BOUQUETS
 from .Version import VERSION
+from .DirectorySetup import DirectorySetup
 
 
-class PlutoSetup(Setup):
+class PlutoSetup(DirectorySetup, Setup):
     def __init__(self, session):
         Setup.__init__(self, session, setup="PlutoTV")
         if "key_yellow" not in self:

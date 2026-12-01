@@ -29,7 +29,7 @@
     size: "1505,180"
     zPosition: "-10"
 # the state of the player: on the frame, left of the surface
-- xmlinc:
+- include:
     file: "$icon_part"
     position: "0,4"
     width: 332
@@ -49,7 +49,7 @@
           - cell: {}
           - cell:
               children:
-                - xmlinc:
+                - include:
                     file: "$times_part"
                     position: "center,0"
                     width: 560
@@ -212,12 +212,12 @@
           # the main column: the title, the progress under it
           - cell:
               children:
-                - xmlinc:
+                - include:
                     file: "$title_part"
                     position: "0,0"
                     width: "e"
                     height: "e"
-                - xmlinc:
+                - include:
                     file: "$progress_part"
                     position: "0,0"
                     width: "e"
@@ -234,7 +234,7 @@
           # the right column: the end time, the date under it
           - cell:
               children:
-                - xmlinc:
+                - include:
                     file: "$endtime_part"
                     position: "0,0"
                     width: "e"

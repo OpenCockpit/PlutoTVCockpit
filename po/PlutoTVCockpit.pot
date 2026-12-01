@@ -1107,6 +1107,9 @@ msgstr ""
 msgid "Zimbabwe"
 msgstr ""
 
+msgid "Select directory"
+msgstr ""
+
 msgid "%s has been updated. Restart Enigma2 now to use the new version?"
 msgstr ""
 

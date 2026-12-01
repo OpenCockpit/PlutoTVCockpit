@@ -2,8 +2,8 @@ screen:
   name: "%PLUGIN%"
   position: "fill"
   children:
-    - xmlinc:
-        file: "screenpart_Window.ymlinc"
+    - include:
+        file: "screenpart_Window"
         position: "center"
         width: "$window_full_width"
         height: "$window_full_height"
@@ -15,8 +15,8 @@ screen:
         scale: "scale"
         size: "1908,927"
         zPosition: "-2"
-    - xmlinc:
-        file: "screenpart_PRSPluginBody.ymlinc"
+    - include:
+        file: "screenpart_PRSPluginBody"
         position: "$window_full_body_x,$window_full_body_y"
         width: "$window_full_body_width"
         height: "$window_full_body_height"

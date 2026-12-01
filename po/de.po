@@ -259,7 +259,7 @@ msgid "View video on demand and download a bouquet of live tv channels"
 msgstr "VoD Playback und Live-TV-Bouquet Download"
 
 msgid "Download PlutoTV bouquets, picons and EPG"
-msgstr "PlutoTV Bouquet, Picons und EPG Download"
+msgstr "Lade PlutoTV Bouquet, Picons und EPG"
 
 msgid "Silently download PlutoTV"
 msgstr "Download von PlutoTV im Hintergrund"
@@ -1082,6 +1082,9 @@ msgstr "Sambia"
 
 msgid "Zimbabwe"
 msgstr "Simbabwe"
+
+msgid "Select directory"
+msgstr "Verzeichnis-Auswahl"
 
 msgid "%s has been updated. Restart Enigma2 now to use the new version?"
 msgstr "Für %s wurde eine neue Version installiert. Soll Enigma2 neu gestartet werden, um die neue Version zu laden?"

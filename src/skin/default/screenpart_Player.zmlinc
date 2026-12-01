@@ -4,8 +4,8 @@ screen:
   children:
     - param: {name: "width"}
     - param: {name: "height"}
-    - xmlinc:
-        file: "screenpart_PlayerPanel.ymlinc"
+    - include:
+        file: "screenpart_PlayerPanel"
         position: "0,0"
         width: "$width"
         height: "$height"

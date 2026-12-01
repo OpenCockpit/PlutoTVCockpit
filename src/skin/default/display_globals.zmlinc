@@ -1,7 +1,7 @@
-- xmlinc:
-    file: "display_colors.ymlinc"
-- xmlinc:
-    file: "display_fonts.ymlinc"
+- include:
+    file: "display_colors"
+- include:
+    file: "display_fonts"
 
 - global:
     name: "imagepath"

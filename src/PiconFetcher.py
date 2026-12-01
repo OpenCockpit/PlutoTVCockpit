@@ -68,6 +68,7 @@ class PiconFetcher:
         _PICON_BATCH_TIMEOUT = 60
         self._counter = _count()
         self.createFolders()
+        self.relinkPicons()
         if self.piconList:
             with concurrent.futures.ThreadPoolExecutor(max_workers=_PICON_WORKERS) as executor:
                 futures = {executor.submit(self.downloadURL, url, fn): (url, fn)
@@ -80,7 +81,7 @@ class PiconFetcher:
         if os.path.exists(self.piconDir):
             for f in os.listdir(self.piconDir):
                 item = os.path.join(self.piconDir, f)
-                if os.path.islink(item) and self.pluginPiconDir in os.readlink(item):
+                if os.path.islink(item) and self._isOwnPicon(self._linkTarget(item)):
                     os.remove(item)
         if os.path.exists(self.pluginPiconDir):
             shutil.rmtree(self.pluginPiconDir)
@@ -92,6 +93,41 @@ class PiconFetcher:
     def createFolders(self):
         os.makedirs(self.piconDir, exist_ok=True)
         os.makedirs(self.pluginPiconDir, exist_ok=True)
+
+    # The links of the picon folder point into the folder of this plugin in it (zoey 101.png -> PlutoTVCockpit/zoey 101.png):
+    # relative to the folder they are in, so that they still work when the picon folder is moved or copied to another disk.
+
+    @staticmethod
+    def _linkTarget(link):
+        """The path a link points to: a relative one resolved against the folder of the link."""
+        return os.path.normpath(os.path.join(os.path.dirname(link), os.readlink(link)))
+
+    def _isOwnPicon(self, path):
+        """A picon of this plugin: in a folder named after it - also in the one of an earlier picon folder (an absolute link
+        made before the picons were moved to another disk)."""
+        return os.path.basename(os.path.dirname(path)) == self.plugin_name
+
+    def _relativeTarget(self, filepath, link):
+        return os.path.relpath(filepath, os.path.dirname(link))
+
+    def relinkPicons(self):
+        """The links of this plugin that are absolute (made before they were relative) point into the folder of this plugin
+        in the picon folder now, relative: where it is now, if the picon is there (a picon that is not is fetched again)."""
+        relinked = 0
+        for f in os.listdir(self.piconDir):
+            link = os.path.join(self.piconDir, f)
+            if not os.path.islink(link) or not os.path.isabs(os.readlink(link)):
+                continue
+            target = self._linkTarget(link)
+            if not self._isOwnPicon(target):
+                continue
+            filepath = os.path.join(self.pluginPiconDir, os.path.basename(target))
+            if os.path.isfile(filepath):
+                os.remove(link)
+                os.symlink(self._relativeTarget(filepath, link), link)
+                relinked += 1
+        if relinked:
+            print(f"[{self.plugin_name} PiconFetcher] made {relinked} picon links relative")
 
     # Some source CDNs (e.g. Samsung TV Plus's tvpnlogopus.samsungcloud.tv)
     # ignore the ?h=&w= downscale hint below entirely and always serve the
@@ -190,10 +226,10 @@ class PiconFetcher:
             return
         islink = os.path.islink(softlinkpath)
         if islink:
-            target = os.readlink(softlinkpath)
-            if target == filepath:
+            if os.readlink(softlinkpath) == self._relativeTarget(filepath, softlinkpath):
                 return
-            if self.pluginPiconDir not in target and os.path.exists(target):
+            target = self._linkTarget(softlinkpath)
+            if not self._isOwnPicon(target) and os.path.exists(target):
                 # Another plugin's channel of the same sanitized name claimed
                 # this filename first - e.g. PlutoTV and SamsungTV both carry
                 # the real-world "CBS News 24/7" channel and both derive the
@@ -216,7 +252,7 @@ class PiconFetcher:
         elif os.path.isfile(softlinkpath):
             # Don't touch a real file that isn't ours.
             return
-        os.symlink(filepath, softlinkpath)
+        os.symlink(self._relativeTarget(filepath, softlinkpath), softlinkpath)
 
     @staticmethod
     def getPiconPath():

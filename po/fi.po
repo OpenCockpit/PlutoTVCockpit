@@ -1094,3 +1094,6 @@ msgstr "Tallennetaan"
 
 msgid "CockpitActions"
 msgstr "Cockpit Toiminnot"
+
+msgid "Select directory"
+msgstr ""

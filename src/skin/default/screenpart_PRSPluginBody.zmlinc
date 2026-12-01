@@ -26,12 +26,12 @@
                     position: "0,0"
                     render: "Listbox"
                     scrollbarMode: "showNever"
-                    size: "e,eval(($height-30)/$list_item_height*$list_item_height)"
+                    size: "e,($height-30)/$list_item_height*$list_item_height"
                     source: "feedlist"
                     zPosition: "5"
                     children:
-                      - xmlinc:
-                          file: "screenpart_PRSList.ymlinc"
+                      - include:
+                          file: "screenpart_PRSList"
                           position: "0,0"
                           width: "$width"
                           height: "$height"
@@ -49,7 +49,7 @@
                     font: "$md_title_large"
                     halign: "center"
                     name: "loading"
-                    position: "eval(($width-1685)/2+442),390"
+                    position: "($width-1685)/2+442,390"
                     size: "800,60"
                     transparent: "0"
                     valign: "center"
@@ -104,8 +104,8 @@
                     valign: "center"
                     zPosition: "5"
 # the description
-- xmlinc:
-    file: "screenpart_PRSPluginInfo.ymlinc"
+- include:
+    file: "screenpart_PRSPluginInfo"
     position: "$width-1685,50"
     width: "$width"
     height: "$height"

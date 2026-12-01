@@ -1087,3 +1087,6 @@ msgstr "%s a été mis à jour. Redémarrer Enigma2 maintenant pour utiliser la 
 
 msgid "A newer %s package is available. Do you want to install it now?"
 msgstr "Un paquet %s plus récent est disponible. Voulez-vous l'installer maintenant ?"
+
+msgid "Select directory"
+msgstr ""

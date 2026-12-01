@@ -1,17 +1,17 @@
 skin:
   children:
-    - xmlinc:
-        file: "globals.ymlinc"
-    - xmlinc:
-        file: "display_globals.ymlinc"
-    - xmlinc:
-        file: "screen_PRSPlugin.ymlinc"
-    - xmlinc:
-        file: "screen_PRSDownloadProgress.ymlinc"
-    - xmlinc:
-        file: "screen_CockpitPlayer.ymlinc"
+    - include:
+        file: "globals"
+    - include:
+        file: "display_globals"
+    - include:
+        file: "screen_PRSPlugin"
+    - include:
+        file: "screen_PRSDownloadProgress"
+    - include:
+        file: "screen_CockpitPlayer"
         imagepath: "/usr/lib/enigma2/python/Plugins/SystemPlugins/ComponentsCockpit/skin/images"
-    - xmlinc:
-        file: "screen_CockpitPlayerSummary.ymlinc"
-    - xmlinc:
-        file: "screen_ScreenPVRState.ymlinc"
+    - include:
+        file: "screen_CockpitPlayerSummary"
+    - include:
+        file: "screen_ScreenPVRState"
