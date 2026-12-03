@@ -108,16 +108,10 @@
 		<eLabel backgroundColor="md_surface" cornerRadius="14" position="370,864" size="1505,180" zPosition="-10"/>
 		<eLabel backgroundColor="md_surface_container_highest" position="380,915" size="1485,2" zPosition="-9"/>
 		<widget alphatest="blend" name="player_icon" position="160,915" size="90,90" zPosition="3"/>
-		<widget backgroundColor="md_surface" font="RobotoMedium;36" foregroundColor="md_on_surface" halign="center" position="705,864" render="Label" size="180,51" source="Service" transparent="1" valign="center">
-			<convert type="COCServicePosition">Position</convert>
+		<widget backgroundColor="md_surface" font="RobotoMedium;36" foregroundColor="md_on_surface" halign="left" noWrap="1" position="400,864" render="Label" size="440,51" source="Service" transparent="1" valign="center">
+			<convert type="COCServicePosition">Times</convert>
 		</widget>
-		<widget backgroundColor="md_surface" font="RobotoMedium;36" halign="center" position="895,864" render="Label" size="180,51" source="Service" transparent="1" valign="center">
-			<convert type="COCServicePosition">Length</convert>
-		</widget>
-		<widget backgroundColor="md_surface" font="RobotoMedium;36" foregroundColor="md_on_surface" halign="center" position="1085,864" render="Label" size="180,51" source="Service" transparent="1" valign="center">
-			<convert type="COCServicePosition">Remaining,Negate</convert>
-		</widget>
-		<widget alphatest="blend" pixmap="icons/rec2.png" position="1290,880" render="Pixmap" size="49,22" source="session.RecordState" zPosition="2">
+		<widget alphatest="blend" pixmap="icons/rec2.png" position="862,880" render="Pixmap" size="49,22" source="session.RecordState" zPosition="2">
 			<convert type="ConditionalShowHide">Blink,4000,1000</convert>
 		</widget>
 		<widget alphatest="blend" path="icons/audioicon" position="1605,864" render="AudioIcon" size="85,50" source="session.CurrentService" zPosition="10">
