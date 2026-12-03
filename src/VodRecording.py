@@ -113,6 +113,7 @@ class VodRecording():
         self.last_size = 0
         self.last_growth = monotonic()
         self.path = ""
+        self.keep = True
 
     def start(self, reference, name, duration, description=""):
         """Start recording *reference* (the address of the proxy's channel) as a temporary recording. False if that is

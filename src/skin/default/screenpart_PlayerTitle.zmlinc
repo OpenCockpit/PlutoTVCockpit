@@ -1,4 +1,4 @@
-# the title of what CockpitPlayer plays: in the main column of the player panel (screenpart_PlayerPanel)
+# the title of what CockpitPlayer plays: in the main column of the player panel (screenpart_PlayerPanelBody)
 - param: {name: "width"}
 - param: {name: "height"}
 - widget:

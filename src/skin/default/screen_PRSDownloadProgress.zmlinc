@@ -4,54 +4,8 @@ screen:
   position: "60,60"
   size: "620,200"
   children:
-    # the box
-    - eLabel:
-        alphatest: "blend"
-        backgroundColor: "md_surface"
-        cornerRadius: "$radius_dialog"
+    - include:
+        file: "screenpart_PRSDownloadProgressBody"
         position: "0,0"
-        size: "620,200"
-        widgetBorderColor: "md_surface_container_high"
-        widgetBorderWidth: "2"
-        zPosition: "-1"
-    - table:
-        position: "20,34"
-        columns: [580]
-        rows: [43, 14, 43]
-        spacing: "0,17"
-        body:
-          - row:
-              # what is done
-              - cell:
-                  children:
-                    - widget:
-                        font: "$md_body_large"
-                        foregroundColor: "md_on_surface"
-                        halign: "left"
-                        name: "action"
-                        noWrap: "1"
-                        transparent: "1"
-                        valign: "center"
-          - row:
-              # the bar
-              - cell:
-                  children:
-                    - widget:
-                        backgroundColor: "md_surface_container_highest"
-                        borderColor: "md_outline"
-                        borderWidth: "1"
-                        cornerRadius: "$radius_bar_thick"
-                        foregroundColor: "md_primary"
-                        name: "progress"
-          - row:
-              # the status
-              - cell:
-                  children:
-                    - widget:
-                        font: "$md_body_large"
-                        foregroundColor: "md_on_surface"
-                        halign: "left"
-                        name: "status"
-                        noWrap: "1"
-                        transparent: "1"
-                        valign: "center"
+        width: "$screen_width"
+        height: "$screen_height"

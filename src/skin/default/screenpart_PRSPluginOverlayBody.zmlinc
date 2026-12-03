@@ -1,0 +1,19 @@
+# the content of the screen PRSPlugin besides its body
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: ["*"]
+    body:
+      - row:
+          - cell:
+              children:
+                - ePixmap:
+                    cornerRadius: "$radius_window_inner"
+                    pixmap: "~/../images/backdrop.jpg"
+                    position: "2,72"
+                    scale: "scale"
+                    size: "1908,927"
+                    zPosition: "-2"

@@ -1,5 +1,5 @@
 # the times of what CockpitPlayer plays: position, length, remaining - over the progress, in the line at the top of the player
-# panel (screenpart_PlayerPanel)
+# panel (screenpart_PlayerPanelBody)
 - param: {name: "width"}
 - param: {name: "height"}
 - table:

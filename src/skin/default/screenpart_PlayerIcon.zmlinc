@@ -1,5 +1,5 @@
 # the icon of the players of Common (CockpitPlayer, CockpitLivePlayer): the state of the player, left of the table of the
-# player panel (screenpart_PlayerPanel)
+# player panel (screenpart_PlayerPanelBody)
 - param: {name: "width"}
 - param: {name: "height"}
 - widget:
