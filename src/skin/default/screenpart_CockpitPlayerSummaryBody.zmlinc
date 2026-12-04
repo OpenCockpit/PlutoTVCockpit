@@ -22,7 +22,7 @@
                           type: "COCEventName"
                           text: "Name"
                     position: "0,0"
-                    size: "$screen_width-4,130"
+                    size: "$width-4,130"
                 - widget:
                     foregroundColor: "FdLcdAmber"
                     render: "Progress"
@@ -34,7 +34,7 @@
                           type: "COCServicePosition"
                           text: "Position"
                     position: "2,142"
-                    size: "$screen_width-4-4,16"
+                    size: "$width-4-4,16"
                 - widget:
                     foregroundColor: "md_outline"
                     render: "Progress"
@@ -46,7 +46,7 @@
                           type: "COCBeforeTSPosition"
                           text: "Position"
                     position: "2,142"
-                    size: "$screen_width-4-4,16"
+                    size: "$width-4-4,16"
                 - widget:
                     borderColor: "FdLcdAmber"
                     borderWidth: "2"
@@ -60,10 +60,10 @@
                           type: "COCRecordPosition"
                           text: "Position"
                     position: "0,140"
-                    size: "$screen_width-4,20"
+                    size: "$width-4,20"
                 - include:
                     file: "screenpart_EndTimeRemaining"
                     position: "0,0"
-                    width: "$screen_width"
-                    height: "$screen_height"
+                    width: "$width"
+                    height: "$height"
                     source: "parent.Service"
