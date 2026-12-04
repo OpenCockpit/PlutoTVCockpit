@@ -351,6 +351,10 @@ class VodRecordingJob(Job):
 
     progress = property(getProgress)
 
+    def cancelWaiting(self):
+        """The job is removed while it waits (see JobCockpit.removeJob): the recording runs all the same, so it is stopped."""
+        self.recording.cancel()
+
 
 class _Finisher():
     """Finishes the permanent recordings: they go on until their asset is written to the end (or the recording

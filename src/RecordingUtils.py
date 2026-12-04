@@ -5,6 +5,7 @@
 import os
 import re
 from time import time, strftime, localtime
+from Components.Task import Job
 from RecordTimer import AFTEREVENT
 from ServiceReference import ServiceReference
 import NavigationInstance
@@ -171,9 +172,23 @@ def isStreamRecording(path=""):
     return False
 
 
+def stopDownloadRecording(job, force=True):
+    """Cancel the job that records a file by downloading it (see getDownloadRecordingJob). What becomes of the file is up to
+    the job: MediathekCockpit deletes what it has downloaded, a video on demand recording keeps what is written."""
+    for plugin_id, pending in getPendingJobs(as_tuples=True):
+        if pending is job:
+            if job.status == Job.IN_PROGRESS:
+                JobCockpit.abortJob(job, plugin_id, force)
+            else:       # it waits for another job of its manager
+                JobCockpit.removeJob(job, plugin_id)
+            logger.info("cancelled download: %s", job.target_path)
+            break
+
+
 def stopRecording(path, force=True):
     logger.info("path: %s, force: %s", path, force)
     logger.debug("is_timeshift_recording: %s", isTimeshiftRecording(path))
+    download_job = getDownloadRecordingJob(path)
     if isTimeshiftRecording(path):
         logger.debug("stopping timeshift recording")
         jobs = getPendingJobs("TSC")
@@ -183,6 +198,8 @@ def stopRecording(path, force=True):
                 JobCockpit.abortJob(job, "TSC", force)
                 logger.info("stopped timeshift path: %s", path)
                 break
+    elif download_job is not None:
+        stopDownloadRecording(download_job, force)
     else:
         timer = isLiveRecording(path)
         if timer:

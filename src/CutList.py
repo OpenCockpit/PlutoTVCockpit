@@ -35,7 +35,7 @@ class CutList():
 
     def writeCutList(self, path, cut_list):
         logger.debug("path: %s, cut_list: %s", path, cut_list)
-        if not path:
+        if not path or "://" in path:   # a stream from the net: there is no file to put the .cuts file next to
             return
         data = packCutList(cut_list)
         writeFile(path + ".cuts", data, "wb")
