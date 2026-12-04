@@ -51,6 +51,7 @@ class PlutoTVCockpit(Screen, HelpableScreen):
         Screen.__init__(self, session)
         self.skinName = "PlutoTVCockpit"
         HelpableScreen.__init__(self)
+        self.closed = False    # set by close(): what is still being loaded is ignored when it arrives
         self.service_center = ServiceCenter()
         self.last_service = None
 
@@ -222,6 +223,8 @@ class PlutoTVCockpit(Screen, HelpableScreen):
         self["info"].setText(text.replace("|", "/"))
 
     def downloadPosterCallback(self, filename, name):
+        if self.isClosed():
+            return
         if name == self.picname:  # check if this is the current image we are waiting for
             self.updateInfo()
             self.showPoster(filename, name)
@@ -240,6 +243,8 @@ class PlutoTVCockpit(Screen, HelpableScreen):
         threads.deferToThread(plutoRequest.getOndemand, self.country).addCallback(self.getCategoriesCallback)
 
     def getCategoriesCallback(self, ondemand):
+        if self.isClosed():
+            return
         if not (categories := ondemand.get("categories", [])):
             self.session.open(MessageBox, _("There is no data for %s. It may be caused by geo-blocking, or Pluto TV may not be available in your country.") % COUNTRY_NAMES.get(self.country, self.country), type=MessageBox.TYPE_ERROR, timeout=10)
         else:
@@ -480,6 +485,8 @@ class PlutoTVCockpit(Screen, HelpableScreen):
                 self["poster"].hide()
 
     def _getVODCallback(self, chapters):
+        if self.isClosed():
+            return
         self.buildchapters(chapters)
         menu = []
         for key in list(self.chapters.keys()):
@@ -500,6 +507,8 @@ class PlutoTVCockpit(Screen, HelpableScreen):
             threads.deferToThread(plutoRequest.buildVodStreamURL, url, self.country).addCallback(self._playVODCallback)
 
     def _playVODCallback(self, url):
+        if self.isClosed():
+            return
         if url and self._play_name:
             string = f"4097:0:0:0:0:0:0:0:0:0:{quote(url)}:{quote(self._play_name)}"
             reference = eServiceReference(string)
@@ -666,7 +675,11 @@ class PlutoTVCockpit(Screen, HelpableScreen):
             keys=[]
         )
 
+    def isClosed(self):
+        return self.closed is not False    # None once enigma2 has torn the screen down
+
     def close(self, *_args, **_kwargs):
+        self.closed = True
         if self.updatebutton in Silent.afterUpdate:
             Silent.afterUpdate.remove(self.updatebutton)
         Screen.close(self)
