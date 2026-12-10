@@ -1,0 +1,62 @@
+# the content of the screen CockpitPlayerSummary
+# rows: the title | the progress bars with their frame | the end time and the remaining time (70 of a height of 240)
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width-4"
+    height: "$height"
+    columns: ["*"]
+    rows: [130, 20, "*"]
+    spacing: "0,10"
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    font: "$F_big"
+                    halign: "center"
+                    render: "Label"
+                    source: "parent.Service"
+                    transparent: "1"
+                    valign: "center"
+                    children:
+                      - convert:
+                          type: "COCEventName"
+                          text: "Name"
+      - row:
+          - cell:
+              children:
+                # three progress bars over each other: the recording, the position on it, the part before the timeshift on top
+                - include:
+                    file: "screenpart_LCDProgress"
+                    source: "parent.Service"
+                    convert_type: "COCRecordPosition"
+                    convert_text: "Position"
+                    color: "md_error"
+                    zpos: "1"
+                    width: "e"
+                    height: "e"
+                - include:
+                    file: "screenpart_LCDProgress"
+                    source: "parent.Service"
+                    convert_type: "COCServicePosition"
+                    convert_text: "Position"
+                    width: "e"
+                    height: "e"
+                - include:
+                    file: "screenpart_LCDProgress"
+                    source: "parent.Service"
+                    convert_type: "COCBeforeTSPosition"
+                    convert_text: "Position"
+                    color: "md_outline"
+                    zpos: "3"
+                    width: "e"
+                    height: "e"
+      - row:
+          - cell:
+              children:
+                - include:
+                    file: "screenpart_EndTimeRemaining"
+                    width: "e"
+                    height: "e"
+                    source: "parent.Service"

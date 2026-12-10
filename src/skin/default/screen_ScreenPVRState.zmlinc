@@ -1,0 +1,12 @@
+# the state of the player (play, pause, ...) in the middle of the screen: its picture, its name under it
+screen:
+  name: "ScreenPVRState"
+  position: "center,center"
+  size: "100,160"
+  zPosition: "1000"
+  children:
+    - include:
+        file: "screenpart_ScreenPVRStateBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

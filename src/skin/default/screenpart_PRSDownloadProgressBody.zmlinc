@@ -1,0 +1,56 @@
+# the content of the screen PRSDownloadProgress
+- param: {name: "width"}
+- param: {name: "height"}
+# the box, and in it, 20 px inside (34 px from the top, 32 px from the bottom), what is done, under it the bar and the status
+- eLabel:
+    alphatest: "blend"
+    backgroundColor: "md_surface"
+    cornerRadius: "$radius_dialog"
+    position: "0,0"
+    size: "$width,$height"
+    widgetBorderColor: "md_surface_container_high"
+    widgetBorderWidth: "2"
+    zPosition: "-1"
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: [43, 14, 43]
+    spacing: "0,17"
+    padding: "20,20,34,32"
+    body:
+      - row:
+          # what is done
+          - cell:
+              children:
+                - widget:
+                    font: "$md_body_large"
+                    foregroundColor: "md_on_surface"
+                    halign: "left"
+                    name: "action"
+                    noWrap: "1"
+                    transparent: "1"
+                    valign: "center"
+      - row:
+          # the bar
+          - cell:
+              children:
+                - widget:
+                    backgroundColor: "md_surface_container_highest"
+                    borderColor: "md_outline"
+                    borderWidth: "1"
+                    cornerRadius: "$radius_bar_thick"
+                    foregroundColor: "md_primary"
+                    name: "progress"
+      - row:
+          # the status
+          - cell:
+              children:
+                - widget:
+                    font: "$md_body_large"
+                    foregroundColor: "md_on_surface"
+                    halign: "left"
+                    name: "status"
+                    noWrap: "1"
+                    transparent: "1"
+                    valign: "center"

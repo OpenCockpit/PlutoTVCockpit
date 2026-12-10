@@ -1,0 +1,51 @@
+# the progress of what CockpitPlayer plays: under the title, in the main column of the player panel (its track, the bar(s) on it)
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundColor: "md_surface_container"
+    position: "0,93"
+    size: "$width,4"
+    transparent: "0"
+    zPosition: "1"
+- widget:
+    alphatest: "blend"
+    cornerRadius: "$radius_bar_thick"
+    foregroundColor: "md_error"
+    position: "0,88"
+    render: "Progress"
+    size: "$width,12"
+    source: "Service"
+    transparent: "1"
+    zPosition: "2"
+    children:
+      - convert:
+          type: "COCRecordPosition"
+          text: "Position"
+- widget:
+    alphatest: "blend"
+    cornerRadius: "$radius_bar_thick"
+    foregroundColor: "md_primary"
+    position: "0,88"
+    render: "Progress"
+    size: "$width,12"
+    source: "Service"
+    transparent: "1"
+    zPosition: "3"
+    children:
+      - convert:
+          type: "COCServicePosition"
+          text: "Position"
+- widget:
+    alphatest: "blend"
+    cornerRadius: "$radius_bar_thick"
+    foregroundColor: "md_outline"
+    position: "0,88"
+    render: "Progress"
+    size: "$width,12"
+    source: "Service"
+    transparent: "1"
+    zPosition: "4"
+    children:
+      - convert:
+          type: "COCBeforeTSPosition"
+          text: "Position"

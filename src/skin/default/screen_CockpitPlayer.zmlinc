@@ -1,0 +1,10 @@
+screen:
+  name: "CockpitPlayer"
+  position: "center,center"
+  size: "1920,1080"
+  children:
+    - include:
+        file: "screenpart_Player"
+        position: "38,860"
+        width: "$width"
+        height: "$height"

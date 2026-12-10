@@ -1,0 +1,18 @@
+# CockpitPlayer on the display (LCD): the title, under it the progress (the recording, the position and the part before the timeshift
+# over each other, in a frame); the end time and the remaining time at the bottom (screenpart_EndTimeRemaining)
+screen:
+  name: "CockpitPlayerSummary"
+  position: "fill"
+  resolution: "396,240"
+  children:
+    - include:
+        file: "screenpart_LCDBackground"
+        position: "0,0"
+        width: "$width"
+        height: "$height"
+        imagepath: "~/../images"
+    - include:
+        file: "screenpart_CockpitPlayerSummaryBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

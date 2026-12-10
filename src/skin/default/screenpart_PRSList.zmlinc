@@ -1,0 +1,30 @@
+# The row of the list of the PRS plugins: an icon, then the text as wide as what is left (6 px from the left edge, 37 px from the right
+# one, 12 px between the icon and the text). width is the width of the list.
+- param: {name: "width"}
+- param: {name: "height"}
+- convert:
+    type: "COCTemplatedMultiContentEx"
+    cell:
+      itemHeight: "$list_item_height"
+      fonts:
+        - "$md_body_large"
+      fields:
+        - table:
+            width: "$width"
+            height: "$list_item_height"
+            columns: [32, "*"]
+            rows: ["*"]
+            spacing: "12"
+            padding: "6,37,0,0"
+            body:
+              - row:
+                  - cell:
+                      children:
+                        - icon:
+                            flags: BT_SCALE|BT_KEEP_ASPECT_RATIO|BT_VALIGN_CENTER
+                            value: 1
+                  - cell:
+                      children:
+                        - text:
+                            flags: RT_VALIGN_CENTER
+                            value: 2

@@ -1,0 +1,16 @@
+# CockpitPlayer's panel: the common one of the players (screenpart_PlayerPanelBody), with CockpitPlayer's own parts in it
+screen:
+  name: "Player"
+  children:
+    - param: {name: "width"}
+    - param: {name: "height"}
+    - include:
+        file: "screenpart_PlayerPanelBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"
+        icon_part: "screenpart_PlayerIcon"
+        title_part: "screenpart_PlayerTitle"
+        times_part: "screenpart_PlayerTimes"
+        progress_part: "screenpart_PlayerProgress"
+        endtime_part: "screenpart_PlayerEndTime"

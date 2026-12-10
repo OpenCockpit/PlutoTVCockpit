@@ -1,0 +1,183 @@
+# The PRS plugins in one table: the list on its canvas with its pager at the bottom (the left column, over the whole height), then
+# the poster in its frame (472 px) and the description (560 px), 45 px apart from each other and from the list. The title of the
+# video is above the poster and the description, 50 px from the top, and when the list was updated is under them.
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    padding: "24,24,24,14"
+    columns: ["*", 472, 560]
+    rows: [98, 679, "*"]
+    spacing: "45,15"
+    body:
+      - row:
+          # the list on its canvas, its pager at the bottom
+          - cell:
+              rowspan: 3
+              children:
+                - eLabel:
+                    backgroundColor: "md_surface"
+                    cornerRadius: "$radius_panel_large"
+                    zPosition: "1"
+                - table:
+                    columns: ["*"]
+                    rows: ["*", 25]
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    backgroundColorSelected: "$backgroundColorSelected"
+                                    foregroundColorSelected: "$foregroundColorSelected"
+                                    itemCornerRadiusSelected: "$radius_item"
+                                    position: "0,0"
+                                    render: "Listbox"
+                                    scrollbarMode: "showNever"
+                                    size: "e,($height-38-30)/$list_item_height*$list_item_height"
+                                    source: "feedlist"
+                                    zPosition: "5"
+                                    children:
+                                      - include:
+                                          # the list is as wide as its column: the body without the poster, the description and the two gaps
+                                          file: "screenpart_PRSList"
+                                          position: "0,0"
+                                          width: "$width-48-472-560-2*45"
+                                          height: "$list_item_height"
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    addon: "COCPager"
+                                    backgroundColor: "md_surface"
+                                    conditional: "feedlist"
+                                    connection: "feedlist"
+                                    transparent: "1"
+                                    zPosition: "5"
+          # the title of the video, over the poster and the description, 50 px from the top
+          - cell:
+              colspan: 2
+              children:
+                - table:
+                    columns: ["*"]
+                    rows: [48]
+                    padding: "2,0,50,0"
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    font: "$md_title_large"
+                                    foregroundColor: "md_warning"
+                                    backgroundColor: "md_surface_container_lowest"
+                                    cornerRadius: "$radius_panel_large"
+                                    render: "Label"
+                                    valign: "top"
+                                    size: "e,e"
+                                    source: "vtitle"
+                                    zPosition: "5"
+                                    children:
+                                      - convert:
+                                          type: "ConditionalShowHide"
+      - row:
+          # the poster in its frame
+          - cell:
+              children:
+                - widget:
+                    alphatest: "blend"
+                    backgroundColor: "md_surface_container_lowest"
+                    cornerRadius: "$radius_poster_large_frame"
+                    font: "Regular;0"
+                    foregroundColor: "md_surface"
+                    name: "posterBG"
+                    widgetBorderColor: "md_key_yellow"
+                    widgetBorderWidth: "2"
+                    zPosition: "3"
+                - table:
+                    columns: ["*"]
+                    rows: ["*"]
+                    padding: "2"
+                    body:
+                      - row:
+                          - cell:
+                              children:
+                                - widget:
+                                    alphatest: "blend"
+                                    cornerRadius: "$radius_poster_large"
+                                    scaleFlags: "scaleCenter"
+                                    name: "poster"
+                                    size: "e,e"
+                                    transparent: "1"
+                                    zPosition: "5"
+          # the description
+          - cell:
+              children:
+                - include:
+                    file: "screenpart_PRSPluginInfo"
+                    width: "e"
+                    height: "e"
+      - row:
+          # when the list was updated, 23 px under the poster (and the 15 px between the rows)
+          - cell:
+              colspan: 2
+              children:
+                - table:
+                    columns: ["*"]
+                    rows: [50]
+                    padding: "0,0,23,0"
+                    body:
+                      - row:
+                          - cell:
+                              halign: right
+                              children:
+                                - widget:
+                                    alphatest: "blend"
+                                    font: "$md_body_large"
+                                    halign: "right"
+                                    render: "Label"
+                                    size: "1000,e"
+                                    source: "updated"
+                                    transparent: "1"
+                                    valign: "center"
+                                    zPosition: "5"
+# the message while loading: centered in the width of the poster and the description, in the height of the poster
+# (below the row of the title, which is 98 + 15 px high: the poster starts at 113, 24 of the padding included)
+- table:
+    width: "$width"
+    height: "$height"
+    columns: [1077]
+    rows: [679]
+    padding: "$width-1101,24,137,14"
+    body:
+      - row:
+          - cell:
+              halign: center
+              valign: center
+              children:
+                - widget:
+                    backgroundColor: "md_surface_container_lowest"
+                    font: "$md_title_large"
+                    halign: "center"
+                    name: "loading"
+                    size: "800,60"
+                    transparent: "0"
+                    valign: "center"
+                    zPosition: "10"
+# the backdrop of the window: over the whole surface of the window, the gap between the window and the body included, except for
+# 10 px under the header and over the footer
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: ["*"]
+    padding: "0,0,10,10"
+    body:
+      - row:
+          - cell:
+              children:
+                - ePixmap:
+                    cornerRadius: "$radius_window_inner"
+                    pixmap: "~/../images/backdrop.jpg"
+                    scale: "scale"
+                    size: "e,e"
+                    zPosition: "-2"

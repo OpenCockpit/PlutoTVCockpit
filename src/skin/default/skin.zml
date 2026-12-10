@@ -1,0 +1,17 @@
+skin:
+  children:
+    - include:
+        file: "globals"
+    - include:
+        file: "display_globals"
+    - include:
+        file: "screen_PRSPlugin"
+    - include:
+        file: "screen_PRSDownloadProgress"
+    - include:
+        file: "screen_CockpitPlayer"
+        imagepath: "/usr/lib/enigma2/python/Plugins/SystemPlugins/ComponentsCockpit/skin/images"
+    - include:
+        file: "screen_CockpitPlayerSummary"
+    - include:
+        file: "screen_ScreenPVRState"

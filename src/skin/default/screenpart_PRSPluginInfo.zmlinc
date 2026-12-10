@@ -1,0 +1,37 @@
+# the description: the canvas (shown with the text, like the text itself) fills the part, 2 px in from the top and the bottom (the
+# frame of the poster next to it), the text is inset by 16 px
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: ["*"]
+    padding: "0,0,2,2"
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    backgroundColor: "md_surface"
+                    cornerRadius: "$radius_panel_large"
+                    foregroundColor: "md_surface"
+                    render: "Label"
+                    source: "info"
+                    transparent: "0"
+                    zPosition: "4"
+                    children:
+                      - convert:
+                          type: "ConditionalShowHide"
+                - widget:
+                    font: "$md_body_large"
+                    options: "movetype=swimming, direction=top, startpoint=0, startdelay=4000, wrap=1, always=0, repeat=1, oneshot=1, steptime=100"
+                    position: "16,16"
+                    render: "COCRunningText"
+                    size: "e-32,e-32"
+                    source: "info"
+                    transparent: "1"
+                    zPosition: "5"
+                    children:
+                      - convert:
+                          type: "ConditionalShowHide"

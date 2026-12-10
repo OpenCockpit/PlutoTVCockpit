@@ -1,0 +1,25 @@
+# a progress bar with its frame on a display (LCD) screen; source: the source of the progress; color: the color of the bar (left
+# out: blue, md_primary; grey: md_outline; salmon: md_error); convert_type, convert_text: the converter of that source (left out:
+# the progress of an event); zpos: for bars that lie over each other, the higher one on top
+- param: {name: "width"}
+- param: {name: "height"}
+- param: {name: "source"}
+- param: {name: "color", default: "md_primary"}
+- param: {name: "convert_type", default: "EventTime"}
+- param: {name: "convert_text", default: "Progress"}
+- param: {name: "zpos", default: "2"}
+- widget:
+    borderColor: "FdLcdWhite"
+    borderWidth: "2"
+    cornerRadius: "$radius_bar_lcd"
+    foregroundColor: "$color"
+    position: "0,0"
+    size: "$width,$height"
+    render: "Progress"
+    source: "$source"
+    transparent: "1"
+    zPosition: "$zpos"
+    children:
+      - convert:
+          type: "$convert_type"
+          text: "$convert_text"
