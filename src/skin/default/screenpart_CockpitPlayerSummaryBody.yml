@@ -30,7 +30,7 @@
                     source: "parent.Service"
                     convert_type: "COCRecordPosition"
                     convert_text: "Position"
-                    color: "md_error"
+                    color: "FdLcdRed"
                     zpos: "1"
                     size: "e,e"
                 - include:
@@ -44,7 +44,7 @@
                     source: "parent.Service"
                     convert_type: "COCBeforeTSPosition"
                     convert_text: "Position"
-                    color: "md_outline"
+                    color: "FdLcdGrey"
                     zpos: "3"
                     size: "e,e"
       - row:

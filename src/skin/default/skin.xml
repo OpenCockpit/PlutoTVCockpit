@@ -48,7 +48,9 @@
 		<color name="md_transparent" value="#ff000000"/>
 	</colors>
 	<colors>
-		<color name="FdLcdRed" value="#00f50808"/>
+		<color name="FdLcdRed" value="#00ff3b30"/>
+		<color name="FdLcdBlue" value="#004a90ff"/>
+		<color name="FdLcdGrey" value="#00707070"/>
 		<color name="FdLcdBlack" value="#00000000"/>
 		<color name="FdLcdAmber" value="#fcc800"/>
 		<color name="FdLcdWhite" value="#ffffff"/>
@@ -147,13 +149,13 @@
 			<convert type="COCEventName">Name</convert>
 		</widget>
 		<eLabel backgroundColor="md_surface_container" position="400,1010" size="1170,4" transparent="0" zPosition="1"/>
-		<widget alphatest="blend" cornerRadius="6" foregroundColor="md_error" position="400,1005" render="Progress" size="1170,12" source="Service" transparent="1" zPosition="2">
+		<widget alphatest="blend" cornerRadius="6" foregroundColor="FdLcdRed" position="400,1005" render="Progress" size="1170,12" source="Service" transparent="1" zPosition="2">
 			<convert type="COCRecordPosition">Position</convert>
 		</widget>
-		<widget alphatest="blend" cornerRadius="6" foregroundColor="md_primary" position="400,1005" render="Progress" size="1170,12" source="Service" transparent="1" zPosition="3">
+		<widget alphatest="blend" cornerRadius="6" foregroundColor="FdLcdBlue" position="400,1005" render="Progress" size="1170,12" source="Service" transparent="1" zPosition="3">
 			<convert type="COCServicePosition">Position</convert>
 		</widget>
-		<widget alphatest="blend" cornerRadius="6" foregroundColor="md_outline" position="400,1005" render="Progress" size="1170,12" source="Service" transparent="1" zPosition="4">
+		<widget alphatest="blend" cornerRadius="6" foregroundColor="FdLcdGrey" position="400,1005" render="Progress" size="1170,12" source="Service" transparent="1" zPosition="4">
 			<convert type="COCBeforeTSPosition">Position</convert>
 		</widget>
 		<eLabel backgroundColor="md_surface_container_highest" position="1630,930" size="2,100" zPosition="-9"/>
@@ -166,13 +168,13 @@
 		<widget font="FdLcD;55" halign="center" position="0,0" render="Label" size="392,130" source="parent.Service" transparent="1" valign="center">
 			<convert type="COCEventName">Name</convert>
 		</widget>
-		<widget borderColor="FdLcdWhite" borderWidth="2" cornerRadius="10" foregroundColor="md_error" position="0,140" render="Progress" size="392,20" source="parent.Service" transparent="1" zPosition="1">
+		<widget borderColor="FdLcdWhite" borderWidth="2" cornerRadius="10" foregroundColor="FdLcdRed" position="0,140" render="Progress" size="392,20" source="parent.Service" transparent="1" zPosition="1">
 			<convert type="COCRecordPosition">Position</convert>
 		</widget>
-		<widget borderColor="FdLcdWhite" borderWidth="2" cornerRadius="10" foregroundColor="md_primary" position="0,140" render="Progress" size="392,20" source="parent.Service" transparent="1" zPosition="2">
+		<widget borderColor="FdLcdWhite" borderWidth="2" cornerRadius="10" foregroundColor="FdLcdBlue" position="0,140" render="Progress" size="392,20" source="parent.Service" transparent="1" zPosition="2">
 			<convert type="COCServicePosition">Position</convert>
 		</widget>
-		<widget borderColor="FdLcdWhite" borderWidth="2" cornerRadius="10" foregroundColor="md_outline" position="0,140" render="Progress" size="392,20" source="parent.Service" transparent="1" zPosition="3">
+		<widget borderColor="FdLcdWhite" borderWidth="2" cornerRadius="10" foregroundColor="FdLcdGrey" position="0,140" render="Progress" size="392,20" source="parent.Service" transparent="1" zPosition="3">
 			<convert type="COCBeforeTSPosition">Position</convert>
 		</widget>
 		<widget font="FdLcD;60" halign="left" position="0,170" render="Label" size="200,70" source="parent.Service" transparent="1" valign="center">

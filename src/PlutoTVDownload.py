@@ -14,7 +14,6 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Plugins.SystemPlugins.StreamProxyCockpit.LiveProxyUnmuxed import PROXY_HOST, PROXY_PORT
 from enigma import eEPGCache, eTimer
-from twisted.internet import threads
 
 # for localized messages
 from . import _
@@ -22,7 +21,7 @@ from .Debug import logger
 from .ConfigInit import COUNTRY_NAMES, TSIDS, getselectedcountries
 from .PlutoTVRequest import plutoRequest
 from .Variables import TIMER_FILE, NODATA_FILE, BOUQUET_FILE, BOUQUET_NAME, CHANNELLIST_FILE, XMLTV_FILE
-from .CockpitTVDownload import TVDownloadBase, TVDownloadScreenMixin, TVDownloadSilentMixin, Throttle, DOWNLOAD_LOCK, acquireDownloadLock, waitForEpgImport, queueEpgImport, FAIL_GEO, FAIL_NETWORK, FAIL_NOSTREAM
+from .CockpitTVDownload import TVDownloadBase, TVDownloadScreenMixin, TVDownloadSilentMixin, queueEpgImport, FAIL_GEO, FAIL_NETWORK, FAIL_NOSTREAM
 from .M3UPlaylist import writeM3UPlaylist
 from .XMLTVWriter import writeXMLTVFile
 
@@ -47,8 +46,8 @@ class PlutoTVDownloadBase(TVDownloadBase):
     PROCESSING_TEXT = _("Processing data...")
     WAITING_FOR_CHANNEL_TEXT = _("Waiting for Channel: ")
 
-    def __init__(self, silent=False, locations=None):
-        TVDownloadBase.__init__(self, silent, locations)
+    def __init__(self, silent=False, locations=None, guide=True):
+        TVDownloadBase.__init__(self, silent, locations, guide)
         self.guideList = {}
 
     def _clearPluginState(self):
@@ -109,7 +108,8 @@ class PlutoTVDownloadBase(TVDownloadBase):
             for chid, _name in xmltv_channels
             for title, desc, start, duration, _genre, _event_id in self.guideList.get(chid, [])
         ]
-        writeXMLTVFile(os.path.join(self._configFolder(), self.XMLTV_FILE % cc), xmltv_channels, xmltv_programmes)
+        if self.bouquetGuide:   # without a guide fetched it would replace the file by an empty one
+            writeXMLTVFile(os.path.join(self._configFolder(), self.XMLTV_FILE % cc), xmltv_channels, xmltv_programmes)
 
     def _importGuide(self, cc):
         guide = self.getGuidedata(cc)
@@ -117,55 +117,6 @@ class PlutoTVDownloadBase(TVDownloadBase):
             self.buildGuide(event)
         total_events = sum(len(v) for v in self.guideList.values())
         logger.debug("_importGuide: %s: %d guide entries fetched, %d channels with events, %d events total", cc, len(guide), len(self.guideList), total_events)
-
-    def _bouquetsSwitched(self, locations):
-        # The guide is imported under the references of the bouquet that was built last, which include the stream
-        # address: after a switch to the stored bouquet of the other stream proxy setting it has to be imported
-        # again for the references of that bouquet.
-        if locations:
-            threads.deferToThread(self.refreshGuide, locations)
-
-    def refreshGuide(self, locations):
-        """Import the guide for the bouquets of *locations* (the stored ones just switched to). Runs in a thread.
-
-        The channels are fetched (cached) and numbered again, which gives the same service references as the
-        bouquet that was written, the way the Samsung TV Plus plugin refreshes its guide on its own."""
-        if not self._claimDownload():   # a running download imports the guide itself
-            return
-        if not acquireDownloadLock("Pluto TV guide refresh"):   # after the update of another plugin (DOWNLOAD_LOCK)
-            self._setDownloadActive(False)   # Enigma2 shuts down
-            return
-        try:
-            for cc in locations:
-                try:
-                    self.bouquetCC = cc
-                    self.bouquetProxy = self._proxyEnabled()
-                    self.tsid = self.TSIDS.get(cc, "0")
-                    self._beginServiceIds()
-                    self.channelsList.clear()
-                    self.categories.clear()
-                    self._clearPluginState()
-                    for channel in sorted(self._fetchChannels(cc), key=lambda x: x["number"]):
-                        self.buildM3U(channel)
-                    self._saveServiceIds()
-                    self.categories.sort(key=str.casefold)
-                    for channels_in_group in self.channelsList.values():
-                        channels_in_group.sort(key=lambda ch: ch[2].casefold())
-                    self._importGuide(cc)
-                    throttle = Throttle()   # gives way to the main thread (see Throttle)
-                    for key in self.categories:
-                        for chitem in range(len(self.channelsList[key])):
-                            self._buildBouquetEntry(key, chitem)   # queues the guide of the channel
-                            throttle.tick()
-                except Exception as e:   # pylint: disable=broad-except
-                    logger.error("%s: failed to refresh the guide: %s", cc, e)
-        finally:
-            waitForEpgImport()
-            DOWNLOAD_LOCK.release()
-            self.channelsList.clear()
-            self.categories.clear()
-            self._clearPluginState()
-            self._setDownloadActive(False)
 
     def _buildBouquetEntry(self, key, chitem):
         ch_sid, ch_hash, ch_name, ch_logourl, _id = self.channelsList[key][chitem]
@@ -199,14 +150,10 @@ class PlutoTVDownloadBase(TVDownloadBase):
         if len(chevents) > 0:
             iterator = iter(chevents)
             events_tuple = tuple(iterator)
-            # Must match the bouquet's own service reference (ref:stream_url) exactly -
-            # eEPGCache keys these non-DVB extension-type (4097) services by the full
-            # reference including the path, not just SID:TSID, since there's no real
-            # transponder identity to hash on. A placeholder path here never matches
-            # the live channel list entry, so the import silently never displays.
-            # Only for the bouquet that is built: switching to the stored bouquet of the other stream proxy setting
-            # imports the guide again (refreshGuide), the references of the two differ.
-            self._queueEpgImport(f"{ref}:{stream_url}", events_tuple)
+            # The EPG is imported under the channel's id (tvg-id) as the path, not the stream address: the address
+            # differs with the stream proxy setting, and the guide must stay the same when it is switched.
+            # eEPGCache takes the event data by SID:TSID:ONID; the path is not part of its key.
+            self._queueEpgImport(f"{ref}:{_id}", events_tuple)
 
         return ref, stream_url, ch_name, ch_logourl
 
@@ -343,12 +290,12 @@ class PlutoTVDownload(TVDownloadScreenMixin, PlutoTVDownloadBase, Screen):
 
     EXIT_CONFIRM_TEXT = _("The download is in progress. Exit now?")
 
-    def __init__(self, session, locations=None):
+    def __init__(self, session, locations=None, guide=True):
         self.session = session
         Screen.__init__(self, session)
         self.skinName = "PRSDownloadProgress"
         self.title = _("PlutoTV updating")
-        PlutoTVDownloadBase.__init__(self, locations=locations)
+        PlutoTVDownloadBase.__init__(self, locations=locations, guide=guide)
         self.total = 0
         self["progress"] = ProgressBar()
         self["action"] = Label()

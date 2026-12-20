@@ -53,24 +53,28 @@ class PlutoSetup(DirectorySetup, Setup):
         configList.append((_("Log level"), config.plugins.plutotvcockpit.debug_log_level, _("Select the level for debug logging.")))
         self["config"].list = configList
 
-    def _locationConfigChanged(self):
+    def _countriesChanged(self):
         if config.plugins.plutotvcockpit.country.isChanged():
             return True
-        if config.plugins.plutotvcockpit.live_tv_mode.isChanged() and not config.plugins.plutotvcockpit.stream_proxy.value:
-            return True   # the bouquet in use holds addresses of the source
         return any(getattr(config.plugins.plutotvcockpit, "live_tv_country" + str(n)).isChanged() for n in range(1, NUMBER_OF_LIVETV_BOUQUETS + 1))
+
+    def _locationConfigChanged(self):
+        if self._countriesChanged():
+            return True
+        return config.plugins.plutotvcockpit.live_tv_mode.isChanged() and not config.plugins.plutotvcockpit.stream_proxy.value   # the bouquet in use holds addresses of the source
 
     def keySave(self):
         if config.plugins.plutotvcockpit.live_tv_mode.isChanged():
             removeBouquetVariants(BOUQUET_FILE, (NOPROXY_SUFFIX,))   # the stored ones hold addresses of the old source
         if self._locationConfigChanged():
             # generates the bouquets for the current "Stream proxy" setting as well
-            self.session.openWithCallback(lambda *_: Setup.keySave(self), PlutoTVDownload)
+            # only the stream addresses change with the stream source: the guide is not fetched and imported again
+            self.session.openWithCallback(lambda *_: Setup.keySave(self), PlutoTVDownload, None, self._countriesChanged())
         elif config.plugins.plutotvcockpit.stream_proxy.isChanged():
             # the locations without a stored bouquet are generated on top of the setup, like above
             missing = Silent.switchBouquetVariants()
             if missing:
-                self.session.openWithCallback(lambda *_: Setup.keySave(self), PlutoTVDownload, missing)
+                self.session.openWithCallback(lambda *_: Setup.keySave(self), PlutoTVDownload, missing, False)
             else:
                 Setup.keySave(self)
         else:

@@ -1,4 +1,5 @@
-# the progress of what CockpitPlayer plays: under the title, in the main column of the player panel (its track, the bar(s) on it)
+# the progress of what CockpitPlayer plays: under the title, in the main column of the player panel (its track, the bar(s) on it); the bars have the
+# colors of those on the display (display_colors: FdLcdRed the recording, FdLcdBlue the position, FdLcdGrey the part before the timeshift)
 - param: {name: "size"}
 - eLabel:
     backgroundColor: "md_surface_container"
@@ -9,7 +10,7 @@
 - widget:
     alphatest: "blend"
     cornerRadius: "$radius_bar_thick"
-    foregroundColor: "md_error"
+    foregroundColor: "FdLcdRed"
     position: "0,88"
     render: "Progress"
     size: "$width,12"
@@ -23,7 +24,7 @@
 - widget:
     alphatest: "blend"
     cornerRadius: "$radius_bar_thick"
-    foregroundColor: "md_primary"
+    foregroundColor: "FdLcdBlue"
     position: "0,88"
     render: "Progress"
     size: "$width,12"
@@ -37,7 +38,7 @@
 - widget:
     alphatest: "blend"
     cornerRadius: "$radius_bar_thick"
-    foregroundColor: "md_outline"
+    foregroundColor: "FdLcdGrey"
     position: "0,88"
     render: "Progress"
     size: "$width,12"

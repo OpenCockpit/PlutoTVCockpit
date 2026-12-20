@@ -376,7 +376,7 @@ class TVDownloadBase:
     WAITING_FOR_OTHER_TEXT = "Waiting for the update of another plugin..."   # override with a translated string
     CHANNELLIST_FILE = None
 
-    def __init__(self, silent=False, locations=None):
+    def __init__(self, silent=False, locations=None, guide=True):
         self.channelsList = {}
         self.categories = []
         self.m3uEntries = {}  # group -> [(chid, name, logo, stream_url), ...], for _afterBouquetWritten
@@ -388,6 +388,10 @@ class TVDownloadBase:
         #                                 run (not reset per-region) so it can be surfaced once at
         #                                 completion instead of only ever appearing in the debug log
         self._downloadLocations = locations  # restrict cc() to just these (None/empty = every selected location)
+        self.guide = guide   # False: the channels only, the guide is not fetched and the one in the EPG cache stays (the setup
+        #                      changed just the stream proxy or the stream source: the EPG cache is keyed by SID:TSID:ONID, the
+        #                      guide doesn't change with the stream addresses). A location without a bouquet gets its guide.
+        self.bouquetGuide = guide   # per location, see _downloadBouquetThread
         self._updatedLocations = []  # cc's that actually resolved channels and had their bouquet (re)written
         self._bouquetsChanged = False  # a bouquet was written whose channels differ from the ones in the channel list
         # (not _setDownloadActive(False) here: a download that is running would be reported as finished by the
@@ -755,6 +759,7 @@ class TVDownloadBase:
         self.resolved_count = 0
         self.bouquetCC = cc
         self.bouquetProxy = self._proxyEnabled()   # the setting this bouquet is built for, even if it is changed meanwhile
+        self.bouquetGuide = self.guide or not os.path.isfile(BOUQUET_DIR + self.BOUQUET_FILE % cc)
         self.tsid = self.TSIDS.get(cc, "0")
         self._beginServiceIds()
         reactor.callFromThread(self.stop)
@@ -774,6 +779,32 @@ class TVDownloadBase:
             # on to the next one via the same path a successful location uses.
             logger.error("%s: failed to update, skipping to the next location: %s", cc, e)
             self._managerThread()
+
+    BOUQUET_CHUNK = 40   # services handed to Enigma2 per call (see _writeBouquet)
+    BOUQUET_CHUNK_PAUSE = 0.25   # seconds the main thread gets between two calls
+
+    def _writeBouquet(self, bouquet_name, bouquet_file, services):
+        """Hand *services* to Enigma2's bouquet database, a chunk per call on the reactor thread.
+
+        eDVBDB.addOrUpdateBouquet() with the whole list is one call that takes the main thread (and the GIL, so every
+        other thread as well) for as long as it needs: about 11 ms a service, 5 s for a bouquet of 467 channels with
+        long stream addresses, during which the GUI stood still. Per chunk the reactor gets time in between, the
+        bouquet fills up step by step. appendServicesToBouquet() puts each service in front of the ones there, so the
+        chunks go last to first (within a chunk the order is kept). Without that method (an Enigma2 build that doesn't
+        have it) the bouquet is written in one call."""
+        database = eDVBDB.getInstance()
+        append = getattr(database, "appendServicesToBouquet", None)
+        if append is None or len(services) <= self.BOUQUET_CHUNK:
+            callOnReactor(database.addOrUpdateBouquet, bouquet_name, bouquet_file, services, False)
+            return
+        starts = list(range(0, len(services), self.BOUQUET_CHUNK))
+        for index, start in enumerate(reversed(starts)):
+            chunk = services[start:start + self.BOUQUET_CHUNK]
+            if index == 0:   # empties the bouquet (or creates it) and takes the last chunk
+                callOnReactor(database.addOrUpdateBouquet, bouquet_name, bouquet_file, chunk, False)
+            else:
+                callOnReactor(append, bouquet_file, chunk)
+            time.sleep(self.BOUQUET_CHUNK_PAUSE)
 
     def _buildBouquet(self, cc):
         channels = sorted(self._fetchChannels(cc), key=lambda x: x["number"])
@@ -807,7 +838,10 @@ class TVDownloadBase:
             self.key = 0
             self.chitem = 0
 
-            self._importGuide(cc)
+            if self.bouquetGuide:
+                self._importGuide(cc)
+            else:
+                logger.info("%s: the guide is left as it is (only the stream addresses changed)", cc)
 
             throttle = Throttle()
             for i in range(self.total + 1):
@@ -880,13 +914,14 @@ class TVDownloadBase:
                 # writes. Not waiting, the patch could read the old bouquet before it was replaced and write that
                 # back over the new one: Enigma2 then runs with the new addresses until the next restart, and loads
                 # the old ones from the file then (lazy addresses of the stream proxy replaced by direct ones).
-                callOnReactor(eDVBDB.getInstance().addOrUpdateBouquet, bouquet_name, bouquet_file, self.bouquet, False)
+                self._writeBouquet(bouquet_name, bouquet_file, self.bouquet)
                 patchBouquetName(bouquet_path, bouquet_name)
                 self._afterBouquetWritten(self.bouquetCC, bouquet_name)
                 self._storeVariants(self.bouquetCC, self.bouquetProxy)
-                os.makedirs(os.path.dirname(self.TIMER_FILE), exist_ok=True)  # create config folder recursive if not exists
-                with open(self.TIMER_FILE, "w", encoding="utf-8") as f:
-                    f.write(str(time.time()))
+                if self.bouquetGuide:   # else the next update stays due when it was: the guide it brings is not that of now
+                    os.makedirs(os.path.dirname(self.TIMER_FILE), exist_ok=True)  # create config folder recursive if not exists
+                    with open(self.TIMER_FILE, "w", encoding="utf-8") as f:
+                        f.write(str(time.time()))
                 time.sleep(self.FINALIZE_DELAY)  # let the reactor paint 100% before the next phase resets it to 0%
                 self._managerThread()
 
