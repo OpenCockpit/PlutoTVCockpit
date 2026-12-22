@@ -432,6 +432,12 @@ class TVDownloadBase:
             path = os.path.join(self._configFolder(), self.CHANNELLIST_FILE % cc)
             writeM3UPlaylist(path, bouquet_name, self.categories, self.m3uEntries)
 
+    def _bouquetServiceName(self, ch_name):
+        """The name of a channel as it is written into the bouquet line. enigma2 splits "<name>•<provider>" there: the service is
+        called <name>, and <provider> is what the Providers list files it under (a plugin that has a provider name appends it; picons
+        and everything else keep using the plain name)."""
+        return ch_name
+
     def _bouquetName(self, cc):
         """The title of the bouquet of a location, with its code and not its country name, which a channel list cuts off ("Pluto TV (US)")."""
         return self.BOUQUET_NAME % cc.upper()
@@ -872,7 +878,7 @@ class TVDownloadBase:
                 ref, stream_url, ch_name, ch_logourl = self._buildBouquetEntry(key, self.chitem)
                 if stream_url:
                     self.resolved_count += 1
-                    self.bouquet.append(f"{ref}:{stream_url}:{escapeServiceName(ch_name)}")
+                    self.bouquet.append(f"{ref}:{stream_url}:{escapeServiceName(self._bouquetServiceName(ch_name))}")
                     # _buildBouquetEntry's stream_url has colons pre-escaped as %3a
                     # (required for embedding in the colon-joined bouquet string
                     # above) - the M3U export needs a real, plain URL instead, so

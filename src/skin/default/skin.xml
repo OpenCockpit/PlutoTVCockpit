@@ -110,7 +110,7 @@
 		<widget backgroundColor="md_surface" font="RobotoMedium;36" foregroundColor="md_on_surface" halign="left" noWrap="1" position="400,864" render="Label" size="440,51" source="Service" transparent="1" valign="center">
 			<convert type="COCServicePosition">Times</convert>
 		</widget>
-		<widget alphatest="blend" path="icons/audioicon" position="1605,864" render="AudioIcon" size="85,50" source="session.CurrentService" zPosition="10">
+		<widget alphatest="blend" path="icons/audioicon" position="1605,864" render="AudioIcon" scaleFlags="scaleCenter" size="85,50" source="session.CurrentService" zPosition="10">
 			<convert type="VAudioInfo">AudioIcon</convert>
 		</widget>
 		<widget alphatest="blend" pixmap="icons/videoicon/mpeg2.png" position="1700,869" render="Pixmap" size="80,40" source="session.CurrentService" zPosition="2">

@@ -40,7 +40,8 @@ def findChannelIdent(bouquet_file, name):
                     continue
                 parts = line[len("#SERVICE "):].strip().split(":")
                 # ref (10 fields) : url (colons escaped) : channel name
-                if len(parts) >= 12 and ":".join(parts[11:]) == escapeServiceName(name):
+                # (the name may end with "•<provider>", which enigma2 splits off: the service is called by what is before it)
+                if len(parts) >= 12 and ":".join(parts[11:]).rsplit("•", 1)[0] in (escapeServiceName(name), escapeServiceName(name) + "•"):
                     return ":".join(parts[:10])
     except OSError as exc:
         logger.debug("cannot read %s: %s", path, exc)

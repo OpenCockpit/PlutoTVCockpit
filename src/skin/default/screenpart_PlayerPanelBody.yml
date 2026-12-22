@@ -108,6 +108,7 @@
                                     alphatest: "blend"
                                     path: "icons/audioicon"
                                     render: "AudioIcon"
+                                    scaleFlags: "scaleCenter"
                                     size: "85,50"
                                     source: "session.CurrentService"
                                     zPosition: "10"
