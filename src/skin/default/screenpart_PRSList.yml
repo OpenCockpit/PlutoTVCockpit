@@ -2,7 +2,7 @@
 # one, 12 px between the icon and the text). width is the width of the list.
 - param: {name: "size"}
 - convert:
-    type: "COCTemplatedMultiContentEx"
+    type: "TemplatedMultiContent"
     cell:
       itemHeight: "$list_item_height"
       fonts:

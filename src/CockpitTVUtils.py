@@ -1,5 +1,6 @@
 # Copyright (C) 2018-2026 by xcentaurix
 
+import io
 import os
 from pickle import load as pickle_load, dump as pickle_dump
 from time import time
@@ -122,9 +123,30 @@ class ResumePoints:
             self.saveResumePoints()
 
 
+def _isWebP(data):
+    return data[:4] == b'RIFF' and data[8:12] == b'WEBP'
+
+
+def _convertWebP(data):
+    """Enigma2 can't load WebP: (data, ext) of the picture as PNG (with transparency) or JPEG, None if PIL can't read it."""
+    try:
+        from PIL import Image
+        with Image.open(io.BytesIO(data)) as img:
+            output = io.BytesIO()
+            if img.mode in ('RGBA', 'LA') or 'transparency' in img.info:
+                img.convert('RGBA').save(output, 'PNG')
+                return output.getvalue(), '.png'
+            img.convert('RGB').save(output, 'JPEG', quality=90)
+            return output.getvalue(), '.jpg'
+    except Exception as exc:  # no PIL, PIL without WebP support, broken picture
+        logger.debug("downloadPoster: WebP conversion failed: %r", exc)
+        return None
+
+
 def downloadPoster(poster_session, data_folder, url, name, callback):
-    """Download and cache a poster image, verifying cached files' magic bytes
-    still match their extension (a CDN's content-type header can be wrong).
+    """Download and cache a poster image as PNG or JPEG (what Enigma2 can load),
+    verifying cached files' magic bytes still match their extension (a CDN's
+    content-type header can be wrong).
     """
     logger.debug("downloadPoster: name=%r url=%r data_folder=%r", name, url, data_folder)
     if not name or not data_folder:
@@ -136,9 +158,9 @@ def downloadPoster(poster_session, data_folder, url, name, callback):
         if fileExists(filename):
             try:
                 with open(filename, "rb") as f:
-                    header = f.read(2)
-                is_png = header == b'\x89P'
-                if (ext == '.png') == is_png:
+                    header = f.read(12)
+                is_png = header[:2] == b'\x89P'
+                if (ext == '.png') == is_png and not _isWebP(header):
                     logger.debug("downloadPoster: using cached %s", filename)
                     callFromThread(callback, filename, name)
                     return
@@ -150,14 +172,20 @@ def downloadPoster(poster_session, data_folder, url, name, callback):
         response.raise_for_status()
         rc = response.content
         if len(rc) > 2:
-            ext = '.png' if rc[:2] == b'\x89P' else '.jpg'
-            filename = base + ext
-            with open(filename, "wb") as f:
-                f.write(rc)
-            logger.debug("downloadPoster: downloaded %d bytes to %s", len(rc), filename)
-            callFromThread(callback, filename, name)
-            return
-        logger.debug("downloadPoster: response too short (%d bytes)", len(rc))
+            if _isWebP(rc):
+                converted = _convertWebP(rc)
+            else:
+                converted = rc, '.png' if rc[:2] == b'\x89P' else '.jpg'
+            if converted:
+                rc, ext = converted
+                filename = base + ext
+                with open(filename, "wb") as f:
+                    f.write(rc)
+                logger.debug("downloadPoster: downloaded %d bytes to %s", len(rc), filename)
+                callFromThread(callback, filename, name)
+                return
+        else:
+            logger.debug("downloadPoster: response too short (%d bytes)", len(rc))
     except requests.exceptions.RequestException as exc:
         logger.debug("downloadPoster: request failed: %r", exc)
     callFromThread(callback, "", name)
