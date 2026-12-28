@@ -1,0 +1,23 @@
+colors:
+  children:
+    - color:
+        name: "FdLcdRed"
+        value: "#00ff3b30"
+    # the bars of progress: bright enough to be seen on a dark display from 5 m (about 6:1 and 7:1 against black); the blue and red of
+    # the screens (md_primary_container, md_error) are too dark or too pale there
+    - color:
+        name: "FdLcdBlue"
+        value: "#004a90ff"
+    # the bar of the part before the timeshift: grey, a bit darker than md_outline (#919191) so that the colored bars below it show
+    - color:
+        name: "FdLcdGrey"
+        value: "#00707070"
+    - color:
+        name: "FdLcdBlack"
+        value: "#00000000"
+    - color:
+        name: "FdLcdAmber"
+        value: "#fcc800"
+    - color:
+        name: "FdLcdWhite"
+        value: "#ffffff"

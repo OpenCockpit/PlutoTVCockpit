@@ -1,0 +1,16 @@
+# the title of what CockpitPlayer plays: in the main column of the player panel (screenpart_PlayerPanelBody)
+- param: {name: "size"}
+- widget:
+    backgroundColor: "md_surface"
+    font: "$md_headline_medium"
+    noWrap: "1"
+    position: "0,16"
+    render: "Label"
+    size: "$width,54"
+    source: "Service"
+    transparent: "1"
+    valign: "center"
+    children:
+      - convert:
+          type: "COCEventName"
+          text: "Name"

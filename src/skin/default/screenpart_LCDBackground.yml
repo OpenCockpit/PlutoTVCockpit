@@ -1,0 +1,7 @@
+- param: {name: "size"}
+- param: {name: "imagepath", default: "$imagepath"}
+- ePixmap:
+    alphatest: "on"
+    pixmap: "$imagepath/display_bg.png"
+    size: "$size"
+    zPosition: "-10"
