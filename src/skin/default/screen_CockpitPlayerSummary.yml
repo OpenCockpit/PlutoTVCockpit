@@ -7,10 +7,6 @@ screen:
   children:
     - include:
         file: "screenpart_LCDBackground"
-        position: "0,0"
-        size: "$size"
         imagepath: "~/../images"
     - include:
         file: "screenpart_CockpitPlayerSummaryBody"
-        position: "0,0"
-        size: "$size"

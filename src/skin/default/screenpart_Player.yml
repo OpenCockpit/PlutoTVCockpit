@@ -5,8 +5,6 @@ screen:
     - param: {name: "size"}
     - include:
         file: "screenpart_PlayerPanelBody"
-        position: "0,0"
-        size: "$size"
         icon_part: "screenpart_PlayerIcon"
         title_part: "screenpart_PlayerTitle"
         times_part: "screenpart_PlayerTimes"

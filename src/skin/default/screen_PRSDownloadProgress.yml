@@ -6,5 +6,4 @@ screen:
   children:
     - include:
         file: "screenpart_PRSDownloadProgressBody"
-        position: "0,0"
         size: "620,200"

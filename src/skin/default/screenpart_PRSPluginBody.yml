@@ -31,14 +31,13 @@
                                     itemCornerRadiusSelected: "$radius_item"
                                     render: "Listbox"
                                     scrollbarMode: "showNever"
-                                    size: "e,($height-38-30)/$list_item_height*$list_item_height"
+                                    size: "100%,($height-38-30)/$list_item_height*$list_item_height"
                                     source: "feedlist"
                                     zPosition: "5"
                                     children:
                                       - include:
                                           # the list is as wide as its column: the body without the poster, the description and the two gaps
                                           file: "screenpart_PRSList"
-                                          position: "0,0"
                                           size: "$width-48-472-560-2*45,$list_item_height"
                       - row:
                           - cell:
@@ -69,7 +68,6 @@
                                     cornerRadius: "$radius_panel_large"
                                     render: "Label"
                                     valign: "top"
-                                    size: "e,e"
                                     source: "vtitle"
                                     zPosition: "5"
                                     children:
@@ -102,7 +100,6 @@
                                     cornerRadius: "$radius_poster_large"
                                     scaleFlags: "scaleCenter"
                                     name: "poster"
-                                    size: "e,e"
                                     transparent: "1"
                                     zPosition: "5"
           # the description
@@ -110,7 +107,6 @@
               children:
                 - include:
                     file: "screenpart_PRSPluginInfo"
-                    size: "e,e"
       - row:
           # when the list was updated, 23 px under the poster (and the 15 px between the rows)
           - cell:
@@ -130,7 +126,7 @@
                                     font: "$md_body_large"
                                     halign: "right"
                                     render: "Label"
-                                    size: "1000,e"
+                                    size: "1000,100%"
                                     source: "updated"
                                     transparent: "1"
                                     valign: "center"
@@ -172,5 +168,4 @@
                     cornerRadius: "$radius_window_inner"
                     pixmap: "~/../images/backdrop.jpg"
                     scale: "scale"
-                    size: "e,e"
                     zPosition: "-2"

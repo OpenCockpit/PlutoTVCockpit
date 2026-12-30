@@ -7,5 +7,3 @@ screen:
   children:
     - include:
         file: "screenpart_ScreenPVRStateBody"
-        position: "0,0"
-        size: "$size"

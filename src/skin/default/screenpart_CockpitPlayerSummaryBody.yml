@@ -32,13 +32,11 @@
                     convert_text: "Position"
                     color: "FdLcdRed"
                     zpos: "1"
-                    size: "e,e"
                 - include:
                     file: "screenpart_LCDProgress"
                     source: "parent.Service"
                     convert_type: "COCServicePosition"
                     convert_text: "Position"
-                    size: "e,e"
                 - include:
                     file: "screenpart_LCDProgress"
                     source: "parent.Service"
@@ -46,11 +44,9 @@
                     convert_text: "Position"
                     color: "FdLcdGrey"
                     zpos: "3"
-                    size: "e,e"
       - row:
           - cell:
               children:
                 - include:
                     file: "screenpart_EndTimeRemaining"
-                    size: "e,e"
                     source: "parent.Service"

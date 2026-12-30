@@ -79,7 +79,6 @@
                               children:
                                 - include:
                                     file: "$icon_part"
-                                    position: "0,0"
                                     size: "332,180"
           - cell:
               colspan: 4
@@ -90,7 +89,6 @@
               children:
                 - include:
                     file: "$times_part"
-                    position: "0,0"
                     size: "440,51"
           - cell:
               colspan: 3
@@ -123,7 +121,7 @@
                                 - widget:
                                     pixmap: "icons/videoicon/mpeg2.png"
                                     render: "Pixmap"
-                                    size: "e,40"
+                                    size: "100%,40"
                                     source: "session.CurrentService"
                                     zPosition: "2"
                                     children:
@@ -135,7 +133,7 @@
                                 - widget:
                                     pixmap: "icons/videoicon/h264.png"
                                     render: "Pixmap"
-                                    size: "e,40"
+                                    size: "100%,40"
                                     source: "session.CurrentService"
                                     zPosition: "2"
                                     children:
@@ -147,7 +145,7 @@
                                 - widget:
                                     pixmap: "icons/videoicon/h265.png"
                                     render: "Pixmap"
-                                    size: "e,40"
+                                    size: "100%,40"
                                     source: "session.CurrentService"
                                     zPosition: "2"
                                     children:
@@ -163,7 +161,7 @@
                                 - widget:
                                     pixmap: "icons/videoicon/480.png"
                                     render: "Pixmap"
-                                    size: "e,40"
+                                    size: "100%,40"
                                     source: "session.CurrentService"
                                     zPosition: "2"
                                     children:
@@ -175,7 +173,7 @@
                                 - widget:
                                     pixmap: "icons/videoicon/576.png"
                                     render: "Pixmap"
-                                    size: "e,40"
+                                    size: "100%,40"
                                     source: "session.CurrentService"
                                     zPosition: "2"
                                     children:
@@ -187,7 +185,7 @@
                                 - widget:
                                     pixmap: "icons/videoicon/720.png"
                                     render: "Pixmap"
-                                    size: "e,40"
+                                    size: "100%,40"
                                     source: "session.CurrentService"
                                     zPosition: "2"
                                     children:
@@ -199,7 +197,7 @@
                                 - widget:
                                     pixmap: "icons/videoicon/1080.png"
                                     render: "Pixmap"
-                                    size: "e,40"
+                                    size: "100%,40"
                                     source: "session.CurrentService"
                                     zPosition: "2"
                                     children:
@@ -211,7 +209,7 @@
                                 - widget:
                                     pixmap: "icons/videoicon/4k.png"
                                     render: "Pixmap"
-                                    size: "e,40"
+                                    size: "100%,40"
                                     source: "session.CurrentService"
                                     zPosition: "2"
                                     children:
@@ -230,12 +228,8 @@
               children:
                 - include:
                     file: "$title_part"
-                    position: "0,0"
-                    size: "e,e"
                 - include:
                     file: "$progress_part"
-                    position: "0,0"
-                    size: "e,e"
           - cell: {}
           # the vertical line
           - cell:
@@ -243,12 +237,10 @@
               children:
                 - eLabel:
                     backgroundColor: "md_surface_container_highest"
-                    size: "e,100"
+                    size: "100%,100"
                     zPosition: "-9"
           # the right column: the end time, centered between the vertical line and the edge of the surface (2 px before the end)
           - cell:
               children:
                 - include:
                     file: "$endtime_part"
-                    position: "0,0"
-                    size: "e,e"
