@@ -1090,3 +1090,18 @@ msgstr "Un paquet %s plus récent est disponible. Voulez-vous l'installer mainte
 
 msgid "Select directory"
 msgstr "Sélectionner un répertoire"
+
+msgid "Skip ad break"
+msgstr ""
+
+msgid "No channel logo found in this recording."
+msgstr ""
+
+msgid "No ad break found here."
+msgstr ""
+
+msgid "The end of the ad break was not found."
+msgstr ""
+
+msgid "The ad break can't be skipped in this recording."
+msgstr ""

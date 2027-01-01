@@ -18,6 +18,7 @@ from .Debug import logger
 from .__init__ import _
 from .CutList import CutList
 from .CutListUtils import ptsToSeconds, getCutListLast, getCutListFirst
+from .CockpitAdSkip import CockpitAdSkip
 from .CockpitCueSheet import CockpitCueSheet
 from .CockpitPVRState import CockpitPVRState
 from .CockpitSeek import CockpitSeek
@@ -33,7 +34,7 @@ class CockpitPlayerSummary(ScreenSummary):
 
 class CockpitPlayer(
         Screen, HelpableScreen, InfoBarBase, InfoBarNotifications, InfoBarShowHide, InfoBarAudioSelection, InfoBarSubtitleSupport,
-        CockpitCueSheet, CockpitSeek, CockpitPVRState, CutList):
+        CockpitCueSheet, CockpitSeek, CockpitPVRState, CockpitAdSkip, CutList):
 
     ENABLE_RESUME_SUPPORT = False
     ALLOW_SUSPEND = True
@@ -94,6 +95,7 @@ class CockpitPlayer(
         CockpitSeek.__init__(self, session, service, event_start,
                              recording_start_time, timeshift, service_center)
         CockpitPVRState.__init__(self)
+        CockpitAdSkip.__init__(self)
 
         self.service_started = False
         self.cut_list = []

@@ -19,10 +19,11 @@
                   - cell:
                       children:
                         - icon:
-                            flags: BT_SCALE|BT_KEEP_ASPECT_RATIO|BT_VALIGN_CENTER
+                            valign: "center"
+                            flags: BT_SCALE|BT_KEEP_ASPECT_RATIO
                             value: 1
                   - cell:
                       children:
                         - text:
-                            flags: RT_VALIGN_CENTER
+                            valign: "center"
                             value: 2

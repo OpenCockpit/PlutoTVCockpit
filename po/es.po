@@ -1085,6 +1085,21 @@ msgstr "Todas las películas"
 msgid "Switch between the category view and the list of all movies"
 msgstr "Cambiar entre la vista por categorías y la lista de todas las películas"
 
+msgid "Skip ad break"
+msgstr ""
+
+msgid "No channel logo found in this recording."
+msgstr ""
+
+msgid "No ad break found here."
+msgstr ""
+
+msgid "The end of the ad break was not found."
+msgstr ""
+
+msgid "The ad break can't be skipped in this recording."
+msgstr ""
+
 msgid "End"
 msgstr ""
 

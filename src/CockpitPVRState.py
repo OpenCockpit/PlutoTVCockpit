@@ -23,6 +23,21 @@ class ScreenPVRState(Screen):
         self["state_pic"] = Pixmap()
 
 
+def setStatePic(dialog, state_pic):
+    """Shows the picture of a state in a ScreenPVRState."""
+    pic_path = getSkinPath("images/dvr_controls/" + state_pic)
+    # Load SVG with proper scaling to fit the widget (100x100 in the skin, smaller where the skin is scaled down)
+    instance = dialog["state_pic"].instance
+    size = instance.size() if instance else None
+    ptr = LoadPixmap(pic_path, cached=False, width=size and size.width() or 100, height=size and size.height() or 100, scaletoFit=1)
+    if ptr and instance:
+        dialog["state_pic"].instance.setPixmap(ptr)
+        dialog["state_pic"].show()
+        logger.debug("Pixmap set and shown: %s (scaletoFit)", state_pic)
+    else:
+        logger.warning("Failed to load pixmap: %s or instance not ready", pic_path)
+
+
 class CockpitPVRState():
 
     def __init__(self):
@@ -59,17 +74,7 @@ class CockpitPVRState():
             state_pic = "dvr_play.svg"
             factor = "1" + play_state + "x"
 
-        pic_path = getSkinPath("images/dvr_controls/" + state_pic)
-        # Load SVG with proper scaling to fit the widget (100x100 in the skin, smaller where the skin is scaled down)
-        instance = self.pvr_state_dialog["state_pic"].instance
-        size = instance.size() if instance else None
-        ptr = LoadPixmap(pic_path, cached=False, width=size and size.width() or 100, height=size and size.height() or 100, scaletoFit=1)
-        if ptr and instance:
-            self.pvr_state_dialog["state_pic"].instance.setPixmap(ptr)
-            self.pvr_state_dialog["state_pic"].show()
-            logger.debug("Pixmap set and shown: %s (scaletoFit)", state_pic)
-        else:
-            logger.warning("Failed to load pixmap: %s or instance not ready", pic_path)
+        setStatePic(self.pvr_state_dialog, state_pic)
         self.pvr_state_dialog["state"].setText(factor)
 
         self.updatePVRState()
